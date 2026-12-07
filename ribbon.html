@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ribbon Rescue 繩索救援</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared.css?v=202610112341">
+    <link rel="stylesheet" href="ribbon/ribbon.css?v=202610112341">
+</head>
+<body class="rr-body">
+    <div id="loginScreen" class="rr-login">
+        <div class="rr-login-sun"></div>
+        <div class="rr-login-leaf l1">🌿</div>
+        <div class="rr-login-leaf l2">🍃</div>
+        <div class="rr-login-leaf l3">🌿</div>
+        <h1 class="rr-login-title">🎀 Ribbon Rescue<br><span>繩索救援</span></h1>
+        <p class="rr-login-sub">長度和距離 · 自訂單位<br><small>Length &amp; distance · non-standard units</small></p>
+        <div id="loginSpinner" class="spinner"></div>
+        <button id="loginBtn" class="rr-btn rr-btn-primary hidden">Login with Google</button>
+        <a href="index.html" class="rr-login-back">⬅ Back to games</a>
+    </div>
+
+    <div id="gameScreen" class="rr-game hidden">
+        <div id="app" class="rr-app"></div>
+        <div id="cornerBtns" class="rr-corner">
+            <div class="test-badge hidden rr-test-badge">🧪 Test</div>
+            <button id="langBtn" class="rr-icon-btn" aria-label="Language">EN</button>
+            <button id="muteBtn" class="rr-icon-btn" aria-label="Sound">🔊</button>
+            <button id="adminBtn" class="rr-icon-btn rr-admin" aria-label="Teacher">⚙️</button>
+        </div>
+    </div>
+
+    <script type="module" src="ribbon/main.js?v=202610112341"></script>
+</body>
+</html>

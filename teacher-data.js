@@ -109,7 +109,9 @@ export const WORLD_TOTAL_LEVELS = LEVEL_COUNT + 1; // + boss
 export const SHAPES_COURSES = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'Boss'];
 /** Picnic Park levels shown in the overview, in order. attempt mode = 'picnic' + key. */
 export const PICNIC_LEVELS = ['Add1', 'Add2', 'Add3', 'Add4', 'Add5', 'Sub1', 'Sub2', 'Sub3', 'Sub4', 'Sub5', 'Zero1', 'Zero2', 'Zero3', 'Zero4', 'Zero5'];
-export const OVERVIEW_GAMES = ['market', 'numbers', 'bonds', 'shapes', 'picnic', 'dungeon'];
+/** Ribbon Rescue stages shown in the overview, in order. attempt mode = 'ribbon' + key. */
+export const RIBBON_STAGES = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
+export const OVERVIEW_GAMES = ['market', 'numbers', 'bonds', 'shapes', 'picnic', 'dungeon', 'ribbon'];
 
 /** Treasure Dungeon rooms shown in the overview, in order. attempt mode = 'dungeon' + key; Rush = 'dungeonRush'. */
 export const DUNGEON_ROOMS = [
@@ -177,6 +179,7 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
     const shapesStars = Object.fromEntries(SHAPES_COURSES.map((k) => [k, null]));
     const picnicStars = Object.fromEntries(PICNIC_LEVELS.map((k) => [k, null]));
     const dungeonStars = Object.fromEntries(DUNGEON_ROOMS.map((k) => [k, null]));
+    const ribbonStars = Object.fromEntries(RIBBON_STAGES.map(k => [k, null]));
     const dungeonMixups = Object.fromEntries(MIXUP_PAIRS.map((m) => [m.key, 0]));
     let dungeonRush = bestByMode.dungeonRush ?? null;
     for (const a of aList) {
@@ -194,6 +197,10 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
       if ((a.game || gameOf(a.mode)) === 'picnic' && a.kind === 'level' && a.stars != null) {
         const key = String(a.mode).replace(/^picnic/, '');
         if (key in picnicStars && a.stars > (picnicStars[key] || 0)) picnicStars[key] = a.stars;
+      }
+      if ((a.game || gameOf(a.mode)) === 'ribbon' && a.kind === 'level' && a.stars != null) {
+        const key = String(a.mode).replace(/^ribbon/, '');
+        if (key in ribbonStars && a.stars > (ribbonStars[key] || 0)) ribbonStars[key] = a.stars;
       }
       if ((a.game || gameOf(a.mode)) === 'dungeon') {
         const key = String(a.mode).replace(/^dungeon/, '');
@@ -228,6 +235,7 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
       dungeonStars,
       dungeonRush,
       dungeonMixups,
+      ribbonStars,
     });
   }
   rows.sort((a, b) => a.name.localeCompare(b.name));

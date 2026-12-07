@@ -152,7 +152,7 @@
         } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
         import {
             buildOverviewRows, buildAttemptRows, filterAttemptRows, sortRows,
-            MEDAL_ICON, WORLD_TOTAL_LEVELS, SHAPES_COURSES, PICNIC_LEVELS, DUNGEON_ROOMS, MIXUP_PAIRS,
+            MEDAL_ICON, WORLD_TOTAL_LEVELS, SHAPES_COURSES, PICNIC_LEVELS, DUNGEON_ROOMS, MIXUP_PAIRS, RIBBON_STAGES,
             toCSV, overviewToCSVRows, OVERVIEW_HEADERS, attemptsToCSVRows, ATTEMPTS_HEADERS, csvFilename,
             GAME_LABEL,
         } from './teacher-data.js?v=202610112341';
@@ -298,6 +298,8 @@
                 ...DUNGEON_ROOMS.map(k => col(`dungeonStars.${k}`, `${k}<br>⭐`, r => starStr(r.dungeonStars[k]))),
                 col('dungeonRush', 'Rush<br>寶藏快手', r => dash(r.dungeonRush)),
                 col('dungeonMixups.lr', '常見混淆<br>Top mix-ups', r => mixupStr(r.dungeonMixups))] },
+            { key: 'ribbon', label: GAME_LABEL.ribbon, cols: [nameCol, lastCol('ribbon'), minCol('ribbon'),
+                ...RIBBON_STAGES.map(k => col(`ribbonStars.${k}`, `${k}<br>⭐`, r => starStr(r.ribbonStars[k])))] },
         ];
         /** '左↔右 ×3 · 前↔後 ×1', most frequent first; '-' when none. */
         function mixupStr(m) {
@@ -499,7 +501,7 @@
                 for (let i = 0; i < nAttempts; i++) {
                     const daysAgo = rand(0, 40);
                     const ts = fakeTimestamp(new Date(Date.now() - daysAgo * 86400000 - rand(0, 80000) * 1000));
-                    const pool = pick(['market', 'numbers', 'bonds-level', 'bonds-rush', 'shapes-level', 'shapes-rush', 'picnic-level', 'dungeon-level', 'dungeon-rush']);
+                    const pool = pick(['market', 'numbers', 'bonds-level', 'bonds-rush', 'shapes-level', 'shapes-rush', 'picnic-level', 'dungeon-level', 'dungeon-rush', 'ribbon-level']);
                     let attempt;
                     if (pool === 'market') {
                         const mode = pick(marketModes);
@@ -545,6 +547,10 @@
                         attempt = { uid: s.uid, name: s.name, email: s.email, game: 'dungeon', mode, kind: 'timed', score, accuracy: rand(50, 100), maxCombo: rand(1, 8), stars: null, mistakes: null, durationSec: 60, ts, day: '' };
                         const key = `${s.uid}_${mode}`;
                         if (!scoreBest.has(key) || scoreBest.get(key).score < score) scoreBest.set(key, { uid: s.uid, playerName: s.name, email: s.email, mode, score });
+                    } else if (pool === 'ribbon-level') {
+                        const mode = 'ribbon' + pick(RIBBON_STAGES);
+                        const mistakes = rand(0, 4);
+                        attempt = { uid: s.uid, name: s.name, email: s.email, game: 'ribbon', mode, kind: 'level', score: null, accuracy: null, maxCombo: null, stars: mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1, mistakes, durationSec: rand(60, 150), ts, day: '' };
                     } else {
                         const mode = pick(rushModes);
                         const score = rand(10, 120);

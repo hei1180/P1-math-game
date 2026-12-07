@@ -4,7 +4,7 @@ import {
   toDate, fallbackName, buildStudentIndex, countMedals, worldClearCounts, WORLD_TOTAL_LEVELS,
   buildOverviewRows, sortRows, buildAttemptRows, filterAttemptRows, formatDuration, scoreOrStars,
   csvEscape, toCSV, overviewToCSVRows, OVERVIEW_HEADERS, attemptsToCSVRows, ATTEMPTS_HEADERS, csvFilename,
-  DUNGEON_ROOMS, OVERVIEW_GAMES, MIXUP_PAIRS,
+  DUNGEON_ROOMS, OVERVIEW_GAMES, MIXUP_PAIRS, RIBBON_STAGES,
 } from '../teacher-data.js';
 
 // ---------- toDate ----------
@@ -268,4 +268,28 @@ test('buildOverviewRows picks best Treasure Dungeon stars / rush and counts mix-
   assert.equal(ben.byGame.dungeon.active, false);
   assert.equal(ben.dungeonRush, null);
   assert.deepEqual(ben.dungeonMixups, { lr: 0, fb: 0, ud: 0 });
+});
+
+test('buildOverviewRows picks best Ribbon Rescue stars per stage', () => {
+  const ts = (d) => new Date(d);
+  const rows = buildOverviewRows({
+    attempts: [
+      { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS1', kind: 'level', stars: 1, mistakes: 4, durationSec: 60, ts: ts('2026-12-01T09:00:00Z') },
+      { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS1', kind: 'level', stars: 3, mistakes: 0, durationSec: 60, ts: ts('2026-12-02T09:00:00Z') },
+      { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS6', kind: 'level', stars: 2, mistakes: 2, durationSec: 60, ts: ts('2026-12-03T09:00:00Z') },
+      { uid: 'u1', name: 'Amy', game: 'picnic', mode: 'picnicAdd1', kind: 'level', stars: 3, durationSec: 60, ts: ts('2026-12-04T09:00:00Z') },
+    ],
+    scores: [],
+    bondsProgress: [],
+  });
+  const amy = rows.find((r) => r.uid === 'u1');
+  assert.deepEqual(RIBBON_STAGES, ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']);
+  assert.ok(OVERVIEW_GAMES.includes('ribbon'));
+  assert.equal(amy.ribbonStars.S1, 3);
+  assert.equal(amy.ribbonStars.S6, 2);
+  assert.equal(amy.ribbonStars.S3, null);
+  assert.equal(Object.keys(amy.ribbonStars).length, 6);
+  assert.equal(amy.byGame.ribbon.attempts, 3);
+  assert.equal(amy.byGame.ribbon.active, true);
+  assert.equal(amy.picnicStars.Add1, 3);
 });

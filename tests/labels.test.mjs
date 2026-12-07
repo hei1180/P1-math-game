@@ -53,3 +53,12 @@ test('Treasure Dungeon labels', () => {
   assert.equal(modeLabel('dungeonF4R5'), 'Treasure Dungeon F4R5 龍的寶庫');
   assert.equal(modeLabel('dungeonRush'), 'Treasure Dungeon Rush 寶藏快手');
 });
+
+test('Ribbon Rescue labels', () => {
+  assert.equal(GAME_LABEL.ribbon, '🎀 Ribbon Rescue');
+  assert.equal(gameOf('ribbonS1'), 'ribbon');
+  assert.equal(gameOf('ribbonS6'), 'ribbon');
+  assert.equal(gameOf('ribbonS9'), 'unknown');
+  assert.equal(modeLabel('ribbonS1'), 'Ribbon Rescue S1 第一道小溪');
+  assert.equal(modeLabel('ribbonS6'), 'Ribbon Rescue S6 山頂大橋');
+});

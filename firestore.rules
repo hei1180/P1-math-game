@@ -8,7 +8,7 @@ rules_version = '2';
 // Rules tab -> paste this whole file -> Publish. See docs/teacher-data-setup.md
 // for a teacher-friendly walkthrough.
 //
-// Collections used by the app today: settings, scores, bondsProgress, shapesProgress, picnicProgress, robotGallery, dungeonProgress, dungeonGallery, attempts.
+// Collections used by the app today: settings, scores, bondsProgress, shapesProgress, picnicProgress, robotGallery, dungeonProgress, dungeonGallery, ribbonProgress, attempts.
 // Everything else is denied by default.
 
 service cloud.firestore {
@@ -126,6 +126,15 @@ service cloud.firestore {
       allow write: if isSignedIn() && request.auth.uid == uid;
     }
 
+    // ---- ribbonProgress/{uid} --------------------------------------------------
+    // Ribbon Rescue's twin of bondsProgress: one doc per player (stars per stage,
+    // unlocked stages). A player reads/writes only their own doc; the teacher
+    // may also read any doc for the dashboard, never write one.
+    match /ribbonProgress/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isTeacher());
+      allow write: if isSignedIn() && request.auth.uid == uid;
+    }
+
     // ---- dungeonProgress/{uid} -------------------------------------------------
     // Treasure Dungeon's twin of shapesProgress: one doc per player (stars per
     // room, coins, hero, looks). A player reads/writes only their own doc; the
@@ -221,7 +230,7 @@ service cloud.firestore {
     function validAttempt(d) {
       return d.keys().hasAll(['uid', 'game', 'mode', 'kind'])
         && d.uid is string
-        && d.game is string && d.game in ['market', 'numbers', 'bonds', 'shapes', 'picnic', 'dungeon']
+        && d.game is string && d.game in ['market', 'numbers', 'bonds', 'shapes', 'picnic', 'dungeon', 'ribbon']
         && d.mode is string && d.mode.size() <= 50
         && d.kind is string && d.kind in ['timed', 'level']
         && optionalString(d, 'name', 200)

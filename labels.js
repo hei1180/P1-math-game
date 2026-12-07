@@ -1,6 +1,6 @@
 // Human-readable names for game/mode keys. Pure; shared by shared.js, teacher.html and tests.
 
-export const GAME_LABEL = { market: '🍎 Math Market', numbers: '🔢 Number Shop', bonds: '🚂 Rod Town', shapes: '🤖 Robot Workshop', picnic: '🧺 Picnic Park', dungeon: '🗝️ Treasure Dungeon' };
+export const GAME_LABEL = { market: '🍎 Math Market', numbers: '🔢 Number Shop', bonds: '🚂 Rod Town', shapes: '🤖 Robot Workshop', picnic: '🧺 Picnic Park', dungeon: '🗝️ Treasure Dungeon', ribbon: '🎀 Ribbon Rescue' };
 
 const MARKET = { easy: 'Market · Easy 1-10', medium: 'Market · Medium 1-20', hard: 'Market · Hard' };
 const NUMBERS = { num1: 'Number Shop Lv1 比較', num2: 'Number Shop Lv2 奇偶', num3: 'Number Shop Lv3 數線', num4: 'Number Shop Lv4 奇偶數線' };
@@ -16,6 +16,7 @@ const DUNGEON = {
   dungeonF4R1: 'F4R1 熱身', dungeonF4R2: 'F4R2 玩具架解難', dungeonF4R3: 'F4R3 迷路走廊', dungeonF4R4: 'F4R4 巴士站', dungeonF4R5: 'F4R5 龍的寶庫',
   dungeonRush: 'Rush 寶藏快手',
 };
+const RIBBON = { ribbonS1: 'S1 第一道小溪', ribbonS2: 'S2 苔蘚崖邊', ribbonS3: 'S3 彎彎峽谷', ribbonS4: 'S4 瀑布崖', ribbonS5: 'S5 哪個單位最合適？', ribbonS6: 'S6 山頂大橋' };
 
 const PICNIC_CH = { Add: '加法', Sub: '減法', Zero: '0 的認識' };
 const PICNIC_LV = {
@@ -31,6 +32,7 @@ export function gameOf(mode) {
   if (SHAPES[mode]) return 'shapes';
   if (/^picnic(Add|Sub|Zero)[1-5]$/.test(mode)) return 'picnic';
   if (DUNGEON[mode]) return 'dungeon';
+  if (/^ribbonS[1-6]$/.test(mode)) return 'ribbon';
   if (/^bonds[1-4]$/.test(mode) || /^w[1-4]-(\d|boss)$/.test(mode)) return 'bonds';
   return 'unknown';
 }
@@ -42,6 +44,7 @@ export function modeLabel(mode) {
   let m = /^picnic(Add|Sub|Zero)([1-5])$/.exec(mode);
   if (m) return `Picnic Park ${PICNIC_CH[m[1]]} 第${m[2]}關 ${PICNIC_LV[m[1]][m[2] - 1]}`;
   if (DUNGEON[mode]) return 'Treasure Dungeon ' + DUNGEON[mode];
+  if (RIBBON[mode]) return 'Ribbon Rescue ' + RIBBON[mode];
   m = /^bonds([1-4])$/.exec(mode);
   if (m) return `Rod Town Rush W${m[1]}`;
   m = /^w([1-4])-(\d)$/.exec(mode);

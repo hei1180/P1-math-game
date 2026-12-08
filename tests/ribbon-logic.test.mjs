@@ -22,7 +22,7 @@ test('six stages with the unit 1M1 curriculum', () => {
     assert.ok(Array.isArray(s.squadBefore), s.id + ' squadBefore');
   }
   assert.deepEqual(STAGES.map((s) => s.axis), ['width', 'height', 'width', 'height', 'width', 'height']);
-  assert.deepEqual(STAGES.map((s) => s.rescue && s.rescue.id), ['cat', 'fox', 'panda', 'owl', 'capybara', null]);
+  assert.deepEqual(STAGES.map((s) => s.rescue && s.rescue.id), ['dog', 'parrot', 'panda', 'owl', 'sloth', null]);
   assert.deepEqual(STAGES.map((s) => stageParts(s).length), [1, 1, 1, 1, 1, 2]);
 
   const targets = STAGES.slice(0, 4).map((s) => targetFor(s.parts[0], unitIds(s.parts[0])[0]));
@@ -30,7 +30,7 @@ test('six stages with the unit 1M1 curriculum', () => {
   assert.deepEqual(unitIds(STAGES[0].parts[0]), ['clip']);
   assert.deepEqual(unitIds(STAGES[1].parts[0]), ['block']);
   assert.deepEqual(unitIds(STAGES[2].parts[0]), ['eraser']);
-  assert.deepEqual(unitIds(STAGES[3].parts[0]), ['smiley']);
+  assert.deepEqual(unitIds(STAGES[3].parts[0]), ['coin']);
   assert.deepEqual(unitIds(STAGES[4].parts[0]), ['tinyClip', 'longBlock']);
   for (const s of STAGES.slice(0, 5)) assert.equal(s.parts[0].candidates.length, 3);
   assert.deepEqual(STAGES[5].parts.map((p) => targetFor(p, 'block')), [4, 5]);
@@ -172,10 +172,10 @@ test('stageStars, totalStars, PRAISE and RETRY', () => {
 });
 
 test('squad progression chains rescue into the next stage', () => {
-  assert.deepEqual(Object.keys(SQUAD), ['rabbit', 'cat', 'fox', 'panda', 'owl', 'capybara']);
+  assert.deepEqual(Object.keys(SQUAD), ['rabbit', 'dog', 'parrot', 'panda', 'owl', 'sloth']);
   for (const [id, member] of Object.entries(SQUAD)) {
     assert.equal(member.id, id);
-    assert.ok(member.zh && member.en && member.icon, id);
+    assert.ok(member.zh && member.en && member.img, id);
   }
   assert.deepEqual(STAGES[0].squadBefore, ['rabbit']);
   for (let i = 0; i < STAGES.length - 1; i++) {
@@ -187,7 +187,7 @@ test('squad progression chains rescue into the next stage', () => {
     );
   }
   assert.equal(STAGES[5].rescue, null);
-  assert.deepEqual(STAGES[5].squadBefore, ['rabbit', 'cat', 'fox', 'panda', 'owl', 'capybara']);
+  assert.deepEqual(STAGES[5].squadBefore, ['rabbit', 'dog', 'parrot', 'panda', 'owl', 'sloth']);
   assert.equal(STAGES[5].squadBefore.length, Object.keys(SQUAD).length);
 });
 
@@ -197,7 +197,7 @@ test('candidate ids are unique in each part and lengths are positive integers', 
     for (const c of part.candidates) {
       assert.ok(c.id && !seen.has(c.id), `${s.id} duplicate ${c.id}`);
       seen.add(c.id);
-      assert.ok(c.zh && c.en && c.icon, `${s.id}/${c.id} labels`);
+      assert.ok(c.zh && c.en && c.img, `${s.id}/${c.id} labels`);
       for (const uid of unitIds(part)) {
         const len = lengthFor(c, uid);
         assert.ok(Number.isInteger(len) && len > 0, `${s.id}/${c.id}/${uid} length ${len}`);

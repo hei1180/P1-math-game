@@ -15,7 +15,6 @@ import { audio } from './audio.js?v=202610112341';
 const $ = (id) => document.getElementById(id);
 const app = () => $('app');
 const params = new URLSearchParams(location.search);
-const STAGE_ICONS = { s1: '🌊', s2: '🪨', s3: '🏞️', s4: '💦', s5: '🧐', s6: '🌉' };
 const MAX_EXTRA = 4;
 
 const state = {
@@ -67,6 +66,9 @@ const t = (zh, en) => state.lang === 'zh' ? zh : en;
 const axisZh = (a) => a === 'width' ? '闊度' : '高度';
 const axisEn = (a) => a === 'width' ? 'width' : 'height';
 const unitName = (u) => state.lang === 'zh' ? u.zh : u.en;
+const imgEl = (src, cls = '', alt = '') => h('img', { src, class: cls, alt, draggable: 'false' });
+const animalEl = (a, cls = '') => h('span', { class: `rr-animal ${cls}`.trim() }, imgEl(a.img, 'rr-animal-img', a.en));
+const unitEl = (u, cls = '') => imgEl(u.img, `rr-unit-img ${cls}`.trim(), unitName(u));
 const testMode = () => !!session.testMode;
 const unlock = () => !!settings.ribbonUnlock;
 const stageOpen = (st) => isStageOpen(state.progress, st.id, unlock(), testMode());
@@ -138,7 +140,7 @@ function showMap() {
       h('div', { class: 'rr-hero-copy' },
         h('h2', {}, allDone ? t('全部完成！', 'All clear!') : t('量一量，救出森林朋友！', 'Measure the gap. Rescue a friend!')),
         h('p', {}, allDone ? t('你救了所有森林朋友！', 'You rescued every forest friend!') : t('用同一個單位，由起點量到終點。', 'Use one unit, from the start marker to the end.'))),
-      h('div', { class: 'rr-squad-strip' }, squad.map((a) => h('span', { class: 'rr-animal' }, a.icon)))),
+      h('div', { class: 'rr-squad-strip' }, squad.map((a) => animalEl(a)))),
     !allOpen ? h('div', { class: 'rr-map-locknote' }, t('🔒 老師未開放。請老師在設定中開放遊戲。', '🔒 Your teacher has not opened this game yet.')) : null,
     h('section', { class: 'rr-howto' },
       h('h3', {}, t('怎樣玩？', 'How to play')),
@@ -160,7 +162,7 @@ function stageNode(st, p, isNext) {
     ? t('選單位 · 闊度', 'Choose a unit · width')
     : st.id === 's6'
       ? t('高度 + 闊度 · 兩段', 'Height + width · two parts')
-      : `${part.unit.icon} ${unitName(part.unit)} · ${part.axis === 'width' ? t('闊度', 'width') : t('高度', 'height')}`;
+      : `${unitName(part.unit)} · ${part.axis === 'width' ? t('闊度', 'width') : t('高度', 'height')}`;
   return h('button', {
     class: 'rr-node' + (open ? '' : ' locked') + (stars ? ' done' : ''),
     disabled: !open,
@@ -168,7 +170,7 @@ function stageNode(st, p, isNext) {
     'aria-label': `${st.n}. ${st.zh} ${st.en}`,
   },
   h('div', { class: 'rr-node-badge' }, open ? st.n : '🔒'),
-  h('div', { class: 'rr-node-icon' }, STAGE_ICONS[st.id] || '🌿'),
+  h('div', { class: 'rr-node-icon' }, (() => { const u = partUnits(stageParts(st)[0]).find((x) => x.id === stageParts(st)[0].recommendedUnit) || partUnits(stageParts(st)[0])[0]; return imgEl(u.img, 'rr-node-icon-img', unitName(u)); })()),
   h('div', { class: 'rr-node-main' },
     h('div', { class: 'rr-node-name' }, `${st.n}. ${st.zh}`, h('small', {}, st.en)),
     h('div', { class: 'rr-node-meta' }, meta),
@@ -239,8 +241,8 @@ function renderStage() {
   const panel = state.phase === 'measure' ? renderMeasurePanel(stage, part)
     : state.phase === 'choose' ? renderChoosePanel(stage, part)
       : renderTraversePanel();
-  app().replaceChildren(h('div', { class: 'rr-stage' }, header, scene, panel));
-  requestAnimationFrame(() => { fitScene(); paintUnits(); });
+  app().replaceChildren(h('div', { class: `rr-stage ${state.phase}` }, header, scene, panel));
+  requestAnimationFrame(() => { fitScene(); paintUnits(); fitBench(); });
   if (state.phase === 'measure') {
     const u = currentUnit() || fallbackUnit();
     if (u) sayOnce(`${stage.id}-${state.partIndex}-m-${state.lang}`, t(`量一量${axisZh(part.axis)}，用${u.zh}由起點排到終點。`, `Measure the ${axisEn(part.axis)} with ${u.en}, from the start to the end.`));
@@ -258,14 +260,14 @@ function renderScene(stage, part) {
   scene.style.setProperty('--span', span);
   scene.style.setProperty('--unit', '30px');
   scene.append(
-    h('div', { class: 'rr-cloud c1' }, '☁️'),
-    h('div', { class: 'rr-cloud c2' }, '☁️'),
-    h('div', { class: 'rr-vine v1' }, '🌿'),
-    h('div', { class: 'rr-vine v2' }, '🍃'),
+    imgEl('ribbon/assets/world/cloud1.png', 'rr-cloud-img cloud-a', ''),
+    imgEl('ribbon/assets/world/cloud2.png', 'rr-cloud-img cloud-b', ''),
+    imgEl('ribbon/assets/world/bush.png', 'rr-deco d1', ''),
+    imgEl('ribbon/assets/world/cactus.png', 'rr-deco d2', ''),
     h('div', { class: 'rr-scene-label' },
       part.unitOptions && !state.selectedUnit
         ? `${t('先選單位', 'Choose a unit')} · ${t(axisZh(axis), axis)}`
-        : `${unit.icon} ${unitName(unit)} · ${t(axisZh(axis), axis)}`));
+        : [unitEl(unit, 'rr-label-unit'), ` ${unitName(unit)} · ${t(axisZh(axis), axis)}`]));
 
   if (axis === 'width') {
     scene.append(
@@ -297,28 +299,31 @@ function measureLine(axis) {
 }
 
 function stageSquadEls(stage) {
-  return stage.squadBefore.map((id, i) => h('span', {
-    class: 'rr-animal',
-    style: { animationDelay: `${i * 0.12}s` },
-  }, SQUAD[id].icon));
+  return stage.squadBefore.map((id, i) => {
+    const el = animalEl(SQUAD[id]);
+    el.style.animationDelay = `${i * 0.12}s`;
+    return el;
+  });
+}
+
+function goalFigure(stage) {
+  return stage.rescue
+    ? animalEl(stage.rescue)
+    : imgEl('ribbon/assets/world/flagRed2.png', 'rr-goal-flag-img', t('終點', 'Goal'));
 }
 
 function goalWidth(stage) {
   const goal = stage.rescue;
-  const isLast = state.partIndex >= stageParts(stage).length - 1;
-  const icon = goal ? goal.icon : isLast ? '🏁' : '🚩';
   return h('div', { class: 'rr-goal-zone' },
     h('div', { class: 'rr-bubble' }, goal ? t('救我！', 'Rescue me!') : t('終點', 'Goal')),
-    h('div', { class: 'rr-animal' }, icon));
+    goalFigure(stage));
 }
 
 function goalTop(stage) {
   const goal = stage.rescue;
-  const isLast = state.partIndex >= stageParts(stage).length - 1;
-  const icon = goal ? goal.icon : isLast ? '🏁' : '🚩';
   return [
     h('div', { class: 'rr-bubble' }, goal ? t('救我！', 'Rescue me!') : t('終點', 'Goal')),
-    h('div', { class: 'rr-animal' }, icon),
+    goalFigure(stage),
   ];
 }
 
@@ -347,20 +352,41 @@ function fitScene() {
   scene.style.setProperty('--span', span);
 }
 
+/** Size the candidate bench in real unit pixels; the objects and tracks share one unit size. */
+function fitBench() {
+  const bench = app().querySelector('.rr-bench');
+  const panel = app().querySelector('.rr-bench-panel');
+  const part = currentPart();
+  if (!bench || !panel || !part) return;
+  const unit = currentUnit() || fallbackUnit();
+  const maxLen = Math.max(...part.candidates.map((c) => lengthFor(c, unit.id)));
+  const vertical = part.axis === 'height';
+  const avail = vertical
+    ? Math.max(30, panel.clientWidth / 3 - 60)
+    : Math.max(120, panel.clientWidth - 150);
+  const unitPx = vertical
+    ? Math.max(5, Math.min(22, avail / maxLen))
+    : Math.max(8, Math.min(30, avail / (maxLen + 2)));
+  bench.style.setProperty('--bench-unit', `${unitPx}px`);
+  bench.style.setProperty('--bench-visual', `${(maxLen + 1) * unitPx + 14}px`);
+}
+
 // ---------------------------------------------------------------- measuring the obstacle
 function paintUnits() {
   const strip = app().querySelector('.rr-measure-line .rr-placed');
   if (!strip) return;
   const unit = currentUnit() || fallbackUnit();
   strip.replaceChildren(...Array.from({ length: state.placed }, () =>
-    h('div', { class: `rr-unit s-${unit.id}` }, unit.icon)));
+    h('div', { class: `rr-unit s-${unit.id}` }, unitEl(unit))));
   strip.classList.toggle('over', state.placed > (targetFor(currentPart(), unit.id)));
 }
 
 function setPanel(panel) {
   const old = app().querySelector('.rr-panel');
+  const top = old ? old.scrollTop : 0;
   if (old) old.replaceWith(panel);
   else app().querySelector('.rr-stage')?.append(panel);
+  panel.scrollTop = top;
 }
 
 function feedbackText(unit) {
@@ -381,11 +407,11 @@ function renderMeasurePanel(stage, part) {
   return h('div', { class: 'rr-panel' },
     h('div', { class: 'rr-instr' },
       t(`量一量${axisZh(axis)}：用${unit.zh}由起點排到終點。`, `Measure the ${axisEn(axis)}: place ${unit.en} from the start to the end.`),
-      h('small', {}, t(`已放 ${placed} 個 · ${unit.zh}`, `${placed} placed · ${unit.en}`))),
+      h('small', {}, unitEl(unit, 'rr-inline-unit'), ` ${t(`已放 ${placed} 個`, `${placed} placed`)}`)),
     h('div', { class: 'rr-feedback' + (fb && fb.exact ? ' good' : '') }, feedbackText(unit)),
     h('div', { class: 'rr-actions' },
       h('button', { class: 'rr-btn rr-btn-green', onclick: addUnit, disabled: placed >= target + MAX_EXTRA },
-        t(`➕ 放一個${unit.zh}`, `➕ Place a ${unit.en}`)),
+        unitEl(unit, 'rr-btn-unit'), t(`放一個${unit.zh}`, `Place a ${unit.en}`)),
       h('button', { class: 'rr-btn rr-btn-ghost', onclick: undoUnit, disabled: !placed }, t('↩ 拿走', '↩ Undo')),
       h('span', { class: 'rr-spacer' }),
       h('button', { class: 'rr-btn rr-btn-hint', onclick: showHint }, t('💡 提示', '💡 Hint')),
@@ -403,9 +429,9 @@ function unitChoicePanel(part) {
       class: 'rr-choice' + (state.selectedUnit === u.id ? ' on' : ''),
       onclick: () => chooseUnit(u.id),
     },
-    h('b', {}, `${u.icon} ${u.zh}`),
+    h('div', { class: 'rr-choice-head' }, unitEl(u, 'rr-choice-img'), h('b', {}, u.zh)),
     h('small', {}, u.en),
-    h('div', { class: 'rr-mini-row' }, Array.from({ length: 4 }, () => h('span', { class: `rr-mini s-${u.id}` })))))),
+    h('div', { class: 'rr-mini-row' }, Array.from({ length: 4 }, () => unitEl(u, 'rr-choice-mini')))))),
     h('div', { class: 'rr-hint-text' }, t('想數少一點？選長積木。', 'Want to count less? Choose the long block.')));
 }
 
@@ -485,54 +511,83 @@ function doneMeasure() {
   showSceneNote(axisZh(part.axis) === '闊度' ? t('再量一次', 'Measure again') : t('再量一次', 'Measure again'), true);
 }
 
-// ---------------------------------------------------------------- choosing a candidate
+// ---------------------------------------------------------------- measuring the three candidates
+// The three objects are on one bench, left/bottom aligned. The child taps a track to lay the same unit
+// along the object; the track count is the measurement. No "measure" button and no automatic length.
 function renderChoosePanel(stage, part) {
   const unit = currentUnit() || fallbackUnit();
-  const target = targetFor(part, unit.id);
-  const allMeasured = part.candidates.every((c) => state.measured[c.id] != null);
   const fb = state.feedback;
-  return h('div', { class: 'rr-panel' },
+  const allMeasured = part.candidates.every((c) => state.measured[c.id] === lengthFor(c, unit.id));
+  return h('div', { class: 'rr-panel rr-bench-panel' },
     h('div', { class: 'rr-instr' },
-      t('哪一個剛剛好？先量一量三個物件。', 'Which one is the exact fit? Measure all three.'),
-      h('small', {}, t('用同一個單位量度，然後選出剛剛好的一個。', 'Use the same unit, then choose the exact fit.'))),
+      t('量一量三個物件，選出剛剛好的一個。', 'Measure all three objects; choose the exact fit.'),
+      h('small', {}, t('點物件的量尺，把單位放上去。', 'Tap an object\'s track to lay the unit on it.'))),
     h('div', { class: 'rr-feedback' + (fb && fb.exact ? ' good' : '') }, feedbackText(unit)),
-    h('div', { class: 'rr-cands' }, part.candidates.map((c) => candidateCard(c, unit))),
+    h('div', { class: 'rr-tray' },
+      h('div', { class: 'rr-tray-piece' }, unitEl(unit, 'rr-tray-img')),
+      h('div', { class: 'rr-tray-copy' }, h('b', {}, t('單位 Unit', 'Unit')), h('small', {}, unitName(unit)))),
+    h('div', { class: `rr-bench ${part.axis}` }, part.candidates.map((c) => benchRow(c, unit, part.axis))),
     h('div', { class: 'rr-actions' },
       h('button', { class: 'rr-btn rr-btn-hint', onclick: showChooseHint }, t('💡 提示', '💡 Hint')),
       h('div', { class: 'rr-spacer' }),
       allMeasured ? h('span', { class: 'rr-small-note' }, t('三個都量好了，選一個吧！', 'All three measured — choose one!')) : null));
 }
 
-function candidateCard(c, unit) {
-  const measured = state.measured[c.id] != null;
-  const len = measured ? state.measured[c.id] : lengthFor(c, unit.id);
-  return h('div', { class: 'rr-cand' + (measured ? ' measured' : ''), 'data-cand': c.id },
-    h('div', { class: 'rr-cand-top' },
-      h('span', { class: 'rr-cand-icon' }, c.icon),
-      h('div', { class: 'rr-cand-name' }, c.zh, h('small', {}, c.en)),
-      h('span', { class: 'rr-badge' }, measured ? `${len}` : '?')),
-    h('div', { class: 'rr-cand-bar' },
-      measured ? Array.from({ length: len }, () => h('span', { class: `rr-mini s-${unit.id}` })) : h('span', { class: 'rr-cand-empty' }, t('還未量', 'not measured'))),
-    h('div', { class: 'rr-cand-actions' },
-      !measured
-        ? h('button', { class: 'rr-btn rr-btn-hint rr-btn-sm', onclick: () => measureCandidate(c) }, t('量一量', 'Measure'))
-        : h('button', { class: 'rr-btn rr-btn-green rr-btn-sm', onclick: () => chooseCandidate(c) }, t('用這個', 'Use this')),
-      measured ? h('button', { class: 'rr-btn rr-btn-ghost rr-btn-sm', onclick: () => measureCandidate(c), 'aria-label': '再量一次' }, '↻') : null),
-    h('div', { class: 'rr-cand-hint' }, measured ? `${len} ${unitName(unit)}` : ''));
+function benchRow(c, unit, axis) {
+  const len = lengthFor(c, unit.id);
+  const placed = state.measured[c.id] || 0;
+  const measured = placed === len;
+  const units = Array.from({ length: placed }, () => h('span', { class: 'rr-track-unit' }, unitEl(unit, 'rr-track-img')));
+  const row = h('div', { class: `rr-bench-row${measured ? ' measured' : ''}`, 'data-cand': c.id },
+    h('div', { class: 'rr-bench-visual' },
+      h('div', { class: 'rr-bench-obj' }, imgEl(c.img, 'rr-obj-img', c.en)),
+      h('div', { class: 'rr-bench-track' },
+        h('button', {
+          class: 'rr-track', type: 'button',
+          onclick: () => placeOnTrack(c),
+          disabled: placed >= len + 1,
+          'aria-label': t(`在${c.zh}的量尺上放一個單位`, `Place a unit on the ${c.en} track`),
+        },
+        h('span', { class: 'rr-track-units' }, units),
+        h('span', { class: 'rr-track-mark start' }),
+        h('span', { class: 'rr-track-mark end' }),
+        h('span', { class: 'rr-track-count' }, `${placed}`)))),
+    h('div', { class: 'rr-bench-info' },
+      h('div', { class: 'rr-bench-name' }, c.zh, h('small', {}, c.en)),
+      h('div', { class: 'rr-track-actions' },
+        h('button', { class: 'rr-btn rr-btn-ghost rr-btn-sm', onclick: () => undoOnTrack(c), disabled: !placed, 'aria-label': '拿走一個' }, '↩'),
+        h('button', { class: 'rr-btn rr-btn-green rr-btn-sm', onclick: () => chooseCandidate(c), disabled: !measured }, t('用這個', 'Use this')))));
+  row.style.setProperty('--len', len);
+  return row;
 }
 
-function measureCandidate(c) {
+function placeOnTrack(c) {
   const unit = currentUnit() || fallbackUnit();
-  state.measured[c.id] = lengthFor(c, unit.id);
+  const len = lengthFor(c, unit.id);
+  const placed = state.measured[c.id] || 0;
+  if (placed >= len + 1) return;
+  state.measured[c.id] = placed + 1;
   state.feedback = null;
   audio.place();
   setPanel(renderChoosePanel(currentStage(), currentPart()));
+  fitBench();
+}
+
+function undoOnTrack(c) {
+  const placed = state.measured[c.id] || 0;
+  if (!placed) return;
+  state.measured[c.id] = placed - 1;
+  state.feedback = null;
+  audio.undo();
+  setPanel(renderChoosePanel(currentStage(), currentPart()));
+  fitBench();
 }
 
 function chooseCandidate(c) {
   const part = currentPart(); const unit = currentUnit() || fallbackUnit();
   const target = targetFor(part, unit.id);
   const len = lengthFor(c, unit.id);
+  if ((state.measured[c.id] || 0) !== len) return;
   const fb = fitOf(target, len);
   if (fb.exact) {
     state.selectedCandidate = c;
@@ -547,9 +602,10 @@ function chooseCandidate(c) {
   state.feedback = { type: fb.short ? 'short' : 'long', diff: Math.abs(fb.diff) };
   audio.fail();
   setPanel(renderChoosePanel(currentStage(), part));
-  const card = app().querySelector(`[data-cand="${c.id}"]`);
-  card?.classList.add('wrong');
-  setTimeout(() => card?.classList.remove('wrong'), 600);
+  fitBench();
+  const row = app().querySelector(`[data-cand="${c.id}"]`);
+  row?.classList.add('wrong');
+  setTimeout(() => row?.classList.remove('wrong'), 600);
   showSceneNote(t(`${len} 個，${fb.short ? '太短' : '太長'}了`, `${len} units — ${fb.short ? 'too short' : 'too long'}`), true);
 }
 
@@ -559,9 +615,9 @@ function showChooseHint() {
   state.hints++;
   audio.tick();
   setPanel(renderChoosePanel(currentStage(), part));
+  fitBench();
   const note = h('div', { class: 'rr-hint-text' }, t(part.hint.zh, part.hint.en));
-  const panel = app().querySelector('.rr-panel');
-  panel?.append(note);
+  app().querySelector('.rr-panel')?.append(note);
 }
 
 // ---------------------------------------------------------------- traverse
@@ -583,7 +639,7 @@ async function traverse() {
   const bridge = scene.querySelector('.rr-bridge');
   if (bridge) {
     bridge.replaceChildren(state.selectedCandidate
-      ? h('span', { class: 'rr-bridge-icon' }, state.selectedCandidate.icon)
+      ? h('span', { class: 'rr-bridge-icon' }, imgEl(state.selectedCandidate.img, 'rr-bridge-img', state.selectedCandidate.en))
       : '');
   }
   if (axis === 'width') {
@@ -671,7 +727,7 @@ function renderClear(stage, stars) {
     h('p', {}, t('你量得剛剛好，大家一起過來了。', 'You measured it exactly, and the whole squad made it across.')),
     h('div', { class: 'rr-stars' }, [0, 1, 2].map((i) => h('span', { class: 'rr-star' }, '★'))),
     h('div', { class: 'rr-recap' }, recapText(stage)),
-    h('div', { class: 'rr-parade' }, squadAfter(stage).map((a) => h('span', { class: 'rr-animal' }, a.icon))),
+    h('div', { class: 'rr-parade' }, squadAfter(stage).map((a) => animalEl(a))),
     testMode() ? h('div', { class: 'rr-test-note' }, '🧪 測試模式：不會儲存 Test mode: not saved') : null,
     h('div', { class: 'rr-modal-btns' },
       h('button', { class: 'rr-btn rr-btn-ghost', onclick: () => { modal.remove(); showMap(); } }, t('🗺️ 地圖', '🗺️ Map')),

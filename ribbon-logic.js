@@ -1,109 +1,112 @@
 // Ribbon Rescue 繩索救援 — P1 non-standard length & height (unit 1M1).
 // Pure data + scoring helpers. No DOM, no storage.
+//
+// Every sprite is a real image under ribbon/assets/ (Kenney CC0 except the original ruler and unit SVGs).
+// The bench renderer uses `img` and the object's `length` in units, never an emoji.
 
 export const SQUAD = {
-  rabbit: { id: 'rabbit', zh: '小白兔', en: 'Rabbit', icon: '🐰' },
-  cat: { id: 'cat', zh: '小貓', en: 'Cat', icon: '🐱' },
-  fox: { id: 'fox', zh: '小狐狸', en: 'Fox', icon: '🦊' },
-  panda: { id: 'panda', zh: '小熊貓', en: 'Panda', icon: '🐼' },
-  owl: { id: 'owl', zh: '小貓頭鷹', en: 'Owl', icon: '🦉' },
-  capybara: { id: 'capybara', zh: '水豚', en: 'Capybara', icon: '🦫' },
+  rabbit: { id: 'rabbit', zh: '小白兔', en: 'Rabbit', img: 'ribbon/assets/animals/rabbit.png' },
+  dog: { id: 'dog', zh: '小狗', en: 'Dog', img: 'ribbon/assets/animals/dog.png' },
+  parrot: { id: 'parrot', zh: '小鸚鵡', en: 'Parrot', img: 'ribbon/assets/animals/parrot.png' },
+  panda: { id: 'panda', zh: '小熊貓', en: 'Panda', img: 'ribbon/assets/animals/panda.png' },
+  owl: { id: 'owl', zh: '小貓頭鷹', en: 'Owl', img: 'ribbon/assets/animals/owl.png' },
+  sloth: { id: 'sloth', zh: '小樹懶', en: 'Sloth', img: 'ribbon/assets/animals/sloth.png' },
 };
 
-const clip = { id: 'clip', zh: '萬字夾', en: 'Paperclip', icon: '📎' };
-const block = { id: 'block', zh: '積木', en: 'Unit block', icon: '🟫' };
-const eraser = { id: 'eraser', zh: '擦膠', en: 'Eraser', icon: '🩹' };
-const smiley = { id: 'smiley', zh: '笑臉貼紙', en: 'Smiley token', icon: '😊' };
+const clip = { id: 'clip', zh: '萬字夾', en: 'Paperclip', img: 'ribbon/assets/units/paperclip.svg' };
+const block = { id: 'block', zh: '積木', en: 'Unit block', img: 'ribbon/assets/units/block.png' };
+const eraser = { id: 'eraser', zh: '擦膠', en: 'Eraser', img: 'ribbon/assets/units/eraser.svg' };
+const coin = { id: 'coin', zh: '金幣', en: 'Gold coin', img: 'ribbon/assets/units/coin-crop.png' };
 
 export const STAGES = [
   {
     id: 's1', n: 1, zh: '第一道小溪', en: 'First Stream', axis: 'width',
-    rescue: SQUAD.cat, squadBefore: ['rabbit'],
+    rescue: SQUAD.dog, squadBefore: ['rabbit'],
     parts: [{
       axis: 'width', unit: clip, target: 3,
       hint: { zh: '由起點開始，一個接一個，不要留空隙。', en: 'Start at the marker and place the units edge to edge.' },
       recap: { zh: '小溪闊 3 個萬字夾。', en: 'The stream is 3 paperclips wide.' },
       candidates: [
-        { id: 'pencil', zh: '鉛筆', en: 'Pencil', icon: '✏️', length: 2 },
-        { id: 'ruler', zh: '直尺', en: 'Ruler', icon: '📏', length: 3 },
-        { id: 'book', zh: '書本', en: 'Book', icon: '📕', length: 5 },
+        { id: 'pencil', zh: '鉛筆', en: 'Pencil', img: 'ribbon/assets/items/pencil.png', length: 2 },
+        { id: 'ruler', zh: '直尺', en: 'Ruler', img: 'ribbon/assets/items/ruler.svg', length: 3 },
+        { id: 'book', zh: '書本', en: 'Book', img: 'ribbon/assets/items/book-h.png', length: 5 },
       ],
     }],
   },
   {
     id: 's2', n: 2, zh: '苔蘚崖邊', en: 'Mossy Ledge', axis: 'height',
-    rescue: SQUAD.fox, squadBefore: ['rabbit', 'cat'],
+    rescue: SQUAD.parrot, squadBefore: ['rabbit', 'dog'],
     parts: [{
       axis: 'height', unit: block, target: 4,
       hint: { zh: '由地面線開始，一層一層向上疊。', en: 'Start at the ground line and stack upward.' },
       recap: { zh: '崖高 4 塊積木。', en: 'The cliff is 4 blocks high.' },
       candidates: [
-        { id: 'branch', zh: '短樹枝', en: 'Short branch', icon: '🌿', length: 2 },
-        { id: 'bamboo', zh: '竹竿', en: 'Bamboo pole', icon: '🎋', length: 4 },
-        { id: 'reed', zh: '長蘆葦', en: 'Tall reed', icon: '🌾', length: 6 },
+        { id: 'shortRope', zh: '短繩', en: 'Short rope', img: 'ribbon/assets/nature/rope-v-crop.png', length: 2 },
+        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 4 },
+        { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 6 },
       ],
     }],
   },
   {
     id: 's3', n: 3, zh: '彎彎峽谷', en: 'Winding Canyon', axis: 'width',
-    rescue: SQUAD.panda, squadBefore: ['rabbit', 'cat', 'fox'],
+    rescue: SQUAD.panda, squadBefore: ['rabbit', 'dog', 'parrot'],
     parts: [{
       axis: 'width', unit: eraser, target: 5,
       hint: { zh: '不要只看顏色；由起點開始數。', en: 'Do not guess by colour; count from the start.' },
       recap: { zh: '峽谷闊 5 塊擦膠。', en: 'The canyon is 5 erasers wide.' },
       candidates: [
-        { id: 'ribbon', zh: '短絲帶', en: 'Short ribbon', icon: '🎀', length: 3 },
-        { id: 'plank', zh: '中木板', en: 'Medium plank', icon: '🪵', length: 5 },
-        { id: 'log', zh: '長木柱', en: 'Long log', icon: '🪵', length: 7 },
+        { id: 'shortRope', zh: '短繩', en: 'Short rope', img: 'ribbon/assets/nature/rope-h-crop.png', length: 3 },
+        { id: 'plank', zh: '木板', en: 'Plank', img: 'ribbon/assets/nature/plank-crop.png', length: 5 },
+        { id: 'log', zh: '長木板', en: 'Long plank', img: 'ribbon/assets/nature/plank-crop.png', length: 7 },
       ],
     }],
   },
   {
     id: 's4', n: 4, zh: '瀑布崖', en: 'Waterfall Bluff', axis: 'height',
-    rescue: SQUAD.owl, squadBefore: ['rabbit', 'cat', 'fox', 'panda'],
+    rescue: SQUAD.owl, squadBefore: ['rabbit', 'dog', 'parrot', 'panda'],
     parts: [{
-      axis: 'height', unit: smiley, target: 5,
-      hint: { zh: '由地面線量到崖頂，貼紙要貼得直。', en: 'Measure from the ground line to the top ledge; keep the tokens straight.' },
-      recap: { zh: '瀑布崖高 5 張笑臉貼紙。', en: 'The waterfall bluff is 5 smiley tokens high.' },
+      axis: 'height', unit: coin, target: 5,
+      hint: { zh: '由地面線量到崖頂，金幣要排得直。', en: 'Measure from the ground line to the top ledge; keep the coins straight.' },
+      recap: { zh: '瀑布崖高 5 個金幣。', en: 'The waterfall bluff is 5 gold coins high.' },
       candidates: [
-        { id: 'step', zh: '低石階', en: 'Low step', icon: '🪨', length: 3 },
-        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', icon: '🪜', length: 5 },
-        { id: 'vine', zh: '長藤', en: 'High vine', icon: '🌿', length: 7 },
+        { id: 'step', zh: '石階', en: 'Stone step', img: 'ribbon/assets/nature/step-crop.png', length: 3 },
+        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 5 },
+        { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 7 },
       ],
     }],
   },
   {
     id: 's5', n: 5, zh: '哪個單位最合適？', en: 'Which Unit Fits Best?', axis: 'width',
-    rescue: SQUAD.capybara, squadBefore: ['rabbit', 'cat', 'fox', 'panda', 'owl'],
+    rescue: SQUAD.sloth, squadBefore: ['rabbit', 'dog', 'parrot', 'panda', 'owl'],
     parts: [{
       axis: 'width',
       unitOptions: [
-        { id: 'tinyClip', zh: '小萬字夾', en: 'Tiny clip', icon: '📎' },
-        { id: 'longBlock', zh: '長積木', en: 'Long block', icon: '🟫' },
+        { id: 'tinyClip', zh: '小萬字夾', en: 'Tiny clip', img: 'ribbon/assets/units/paperclip.svg' },
+        { id: 'longBlock', zh: '長積木', en: 'Long block', img: 'ribbon/assets/units/longblock-crop.png' },
       ],
       targets: { tinyClip: 12, longBlock: 6 },
       recommendedUnit: 'longBlock',
       hint: { zh: '寬闊的峽谷用長積木，數起來快得多。', en: 'A long block is quicker for a wide canyon.' },
       recap: { zh: '峽谷闊 6 塊長積木（或 12 個小萬字夾）。', en: 'The canyon is 6 long blocks (or 12 tiny clips) wide.' },
       candidates: [
-        { id: 'plank3', zh: '3 塊木板', en: '3-block plank', icon: '🪵', lengths: { tinyClip: 6, longBlock: 3 } },
-        { id: 'plank6', zh: '6 塊木板', en: '6-block plank', icon: '🪵', lengths: { tinyClip: 12, longBlock: 6 } },
-        { id: 'log9', zh: '9 塊木柱', en: '9-block log', icon: '🪵', lengths: { tinyClip: 18, longBlock: 9 } },
+        { id: 'plank3', zh: '3 塊木板', en: '3-block plank', img: 'ribbon/assets/nature/plank-crop.png', lengths: { tinyClip: 6, longBlock: 3 } },
+        { id: 'plank6', zh: '6 塊木板', en: '6-block plank', img: 'ribbon/assets/nature/plank-crop.png', lengths: { tinyClip: 12, longBlock: 6 } },
+        { id: 'log9', zh: '9 塊木板', en: '9-block plank', img: 'ribbon/assets/nature/plank-crop.png', lengths: { tinyClip: 18, longBlock: 9 } },
       ],
     }],
   },
   {
     id: 's6', n: 6, zh: '山頂大橋', en: 'Summit Bridge', axis: 'height',
-    rescue: null, squadBefore: ['rabbit', 'cat', 'fox', 'panda', 'owl', 'capybara'],
+    rescue: null, squadBefore: ['rabbit', 'dog', 'parrot', 'panda', 'owl', 'sloth'],
     parts: [
       {
         axis: 'height', unit: block, target: 4,
         hint: { zh: '先量第一段崖：由地面線向上疊。', en: 'Measure the first cliff: stack up from the ground line.' },
         recap: { zh: '第一段崖高 4 塊積木。', en: 'Part 1 is 4 blocks high.' },
         candidates: [
-          { id: 'step', zh: '低石階', en: 'Low step', icon: '🪨', length: 2 },
-          { id: 'ladder', zh: '繩梯', en: 'Rope ladder', icon: '🪜', length: 4 },
-          { id: 'vine', zh: '長藤', en: 'High vine', icon: '🌿', length: 6 },
+          { id: 'step', zh: '石階', en: 'Stone step', img: 'ribbon/assets/nature/step-crop.png', length: 2 },
+          { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 4 },
+          { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 6 },
         ],
       },
       {
@@ -111,9 +114,9 @@ export const STAGES = [
         hint: { zh: '再量橋的闊度：由左邊開始，一個接一個。', en: 'Now measure the bridge width: start at the left edge.' },
         recap: { zh: '最後的橋闊 5 塊積木。', en: 'The final bridge is 5 blocks wide.' },
         candidates: [
-          { id: 'plank', zh: '木板', en: 'Plank', icon: '🪵', length: 3 },
-          { id: 'bridge', zh: '小橋', en: 'Little bridge', icon: '🪵', length: 5 },
-          { id: 'log', zh: '長木柱', en: 'Long log', icon: '🪵', length: 7 },
+          { id: 'plank', zh: '木板', en: 'Plank', img: 'ribbon/assets/nature/plank-crop.png', length: 3 },
+          { id: 'bridge', zh: '小橋', en: 'Little bridge', img: 'ribbon/assets/nature/plank-crop.png', length: 5 },
+          { id: 'log', zh: '長木板', en: 'Long plank', img: 'ribbon/assets/nature/plank-crop.png', length: 7 },
         ],
       },
     ],

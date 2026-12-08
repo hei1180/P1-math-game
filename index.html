@@ -19,19 +19,77 @@
         <p class="text-white mt-4 font-bold">Welcome! 歡迎光臨</p>
     </div>
 
-    <div id="pickerScreen" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-sky-400 z-40 p-4">
-        <button id="adminBtn" class="absolute top-4 right-4 bg-gray-800 text-white p-2 md:p-3 rounded-lg bubbly-btn font-bold">⚙️ Teacher</button>
-        <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md text-center leading-tight">選擇遊戲 Pick a game</h1>
-        <p id="playerNameDisplay" class="text-lg md:text-xl text-sky-100 mb-2 font-bold text-center w-full px-4 truncate"></p>
-        <div class="test-badge hidden bg-purple-600 text-white font-bold px-3 py-1 rounded-full mb-4">🧪 測試模式 Test mode · no saving</div>
-        <div class="flex flex-col gap-4 w-[90%] max-w-sm">
-            <button onclick="showMarketMenu()" class="bubbly-btn bg-white text-orange-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-orange-300 w-full">🍎 Math Market<br><span class="text-sm font-normal text-gray-500">數一數 Counting</span></button>
-            <a href="numbers.html" class="bubbly-btn bg-white text-indigo-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-indigo-300 w-full text-center block">🔢 Number Shop<br><span class="text-sm font-normal text-gray-500">比較 · 奇偶 · 數線</span></a>
-            <a href="bonds.html" class="bubbly-btn bg-white text-orange-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-orange-300 w-full text-center block">🚂 Rod Town 數棒鎮<br><span class="text-sm font-normal text-gray-500">合成與分解 2-18</span></a>
-            <a href="shapes.html" class="bubbly-btn bg-white text-emerald-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-emerald-300 w-full text-center block">🤖 Robot Workshop<br><span class="text-sm font-normal text-gray-500">形狀機械人工場 · 立體・平面</span></a>
-            <a href="picnic.html" class="bubbly-btn bg-white text-lime-700 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-lime-300 w-full text-center block">🧺 Picnic Park 野餐樂園<br><span class="text-sm font-normal text-gray-500">基本加法和減法 · 加法・減法・0</span></a>
-            <a href="position.html" class="bubbly-btn bg-white text-amber-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-amber-300 w-full text-center block">🗝️ Treasure Dungeon<br><span class="text-sm font-normal text-gray-500">尋寶地下城 · 上下左右前後</span></a>
-            <a href="ribbon.html" class="bubbly-btn bg-white text-rose-600 font-bold text-2xl md:text-3xl py-5 rounded-2xl border-4 border-rose-300 w-full text-center block">🎀 Ribbon Rescue 繩索救援<br><span class="text-sm font-normal text-gray-500">長度和距離 · 自訂單位</span></a>
+    <div id="pickerScreen" class="hidden absolute inset-0 z-40 overflow-y-auto bg-sky-400">
+        <div class="mx-auto min-h-full w-full max-w-5xl px-4 py-4 md:px-8 md:py-6">
+            <header class="mb-5 flex items-start gap-3">
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-2xl md:text-4xl font-bold text-white drop-shadow-md leading-tight">選擇遊戲 <span class="text-base md:text-2xl font-bold text-sky-100">Pick a game</span></h1>
+                    <p class="mt-1 text-sm md:text-base font-bold text-sky-100">七個小遊戲 · 七種數學冒險</p>
+                    <p id="playerNameDisplay" class="mt-0.5 truncate text-xs md:text-sm font-bold text-sky-100/90"></p>
+                    <div class="test-badge hidden mt-2 inline-block rounded-full bg-purple-600 px-3 py-1 text-xs font-bold text-white">🧪 測試模式 Test mode</div>
+                </div>
+                <button id="adminBtn" class="shrink-0 rounded-xl bg-gray-800 px-3 py-2 text-sm md:text-base font-bold text-white bubbly-btn">⚙️ Teacher</button>
+            </header>
+
+            <section class="mb-5">
+                <div class="mb-2 flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-indigo-500 ring-2 ring-white/70"></span>
+                    <h2 class="text-sm font-bold tracking-wider text-white">數 NUMBER</h2>
+                    <span class="text-[11px] font-bold text-sky-100/80">Numbers &amp; operations</span>
+                </div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <button onclick="showMarketMenu()" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-orange-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-2xl">🍎</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-orange-600 md:text-lg">Math Market</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">數一數 Counting</span></span>
+                    </button>
+                    <a href="numbers.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-indigo-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-2xl">🔢</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-indigo-600 md:text-lg">Number Shop 數字小店</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">比較 · 奇偶 · 數線</span></span>
+                    </a>
+                    <a href="bonds.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-orange-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-2xl">🚂</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-orange-600 md:text-lg">Rod Town 數棒鎮</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">合成與分解 2-18</span></span>
+                    </a>
+                    <a href="picnic.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-lime-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-100 text-2xl">🧺</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-lime-700 md:text-lg">Picnic Park 野餐樂園</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">基本加法和減法 · 加法・減法・0</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <div class="mb-2 flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white/70"></span>
+                    <h2 class="text-sm font-bold tracking-wider text-white">度量 MEASURES</h2>
+                    <span class="text-[11px] font-bold text-sky-100/80">Length, distance &amp; units</span>
+                </div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <a href="ribbon.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-rose-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-2xl">🎀</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-rose-600 md:text-lg">Ribbon Rescue 繩索救援</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">長度和距離 · 自訂單位 · 6 關</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <div class="mb-2 flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white/70"></span>
+                    <h2 class="text-sm font-bold tracking-wider text-white">圖形與空間 SHAPE &amp; SPACE</h2>
+                    <span class="text-[11px] font-bold text-sky-100/80">Shapes, position &amp; space</span>
+                </div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <a href="shapes.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-emerald-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-2xl">🤖</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-emerald-600 md:text-lg">Robot Workshop</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">形狀機械人工場 · 立體・平面</span></span>
+                    </a>
+                    <a href="position.html" class="bubbly-btn flex items-start gap-3 rounded-2xl border-4 border-amber-200 bg-white p-3 text-left shadow-md md:p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-2xl">🗝️</span>
+                        <span class="min-w-0"><span class="block text-base font-bold leading-tight text-amber-600 md:text-lg">Treasure Dungeon</span><span class="mt-0.5 block text-xs font-normal leading-snug text-gray-500">尋寶地下城 · 上下左右前後</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <p class="pb-4 text-center text-[11px] font-bold text-sky-100/80">全部遊戲都可用 Google 登入 · Teacher tools in ⚙️</p>
         </div>
     </div>
 

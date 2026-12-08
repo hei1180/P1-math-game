@@ -1,0 +1,28 @@
+	
+
+	Animal Pack Redux
+
+	by Kenney Vleugels (Kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these assets in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+
+	Follow on Twitter for updates: @KenneyNL (www.twitter.com/kenneynl)
+Ribbon Rescue uses selected sprites from these Kenney CC0 packs:
+- Animal Pack Redux (rabbit, dog, owl, panda, parrot, sloth)
+- Generic Items (pencil, book)
+- Platformer Art Deluxe (rope, stone, grass, coin, flag, clouds, bush, cactus, plank)
+- Block Pack (ladder)
+- Abstract Platformer (vine)
+Source: https://kenney.nl/assets (CC0 1.0).
+The ruler, paperclip and eraser unit SVGs are original CC0 art for this game.

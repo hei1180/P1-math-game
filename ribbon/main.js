@@ -3,14 +3,14 @@
 // Six jungle stages. Every stage: measure the gap/cliff with one unit, measure three candidate
 // objects with the same unit, pick the exact fit, and the whole rescued squad crosses together.
 // Pure rules live in ../ribbon-logic.js; this file is the storybook renderer + animation.
-import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202612081536';
+import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202612081554';
 import {
   STAGES, STAGE_COUNT, SQUAD, stageById, stageMode, stageParts, partUnits,
   targetFor, lengthFor, fitOf, measureFeedback, starsFor, emptyProgress, stageStars, totalStars,
   isStageOpen, recordResult,
-} from '../ribbon-logic.js?v=202612081536';
-import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612081536';
-import { audio } from './audio.js?v=202612081536';
+} from '../ribbon-logic.js?v=202612081554';
+import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612081554';
+import { audio } from './audio.js?v=202612081554';
 
 const $ = (id) => document.getElementById(id);
 const app = () => $('app');
@@ -363,8 +363,10 @@ function fitBench() {
   const unit = currentUnit() || fallbackUnit();
   const maxLen = Math.max(...part.candidates.map((c) => lengthFor(c, unit.id)));
   const vertical = part.axis === 'height';
+  const narrow = panel.clientWidth < 720;
+  const cardInner = panel.clientWidth / 3 - 24;
   const avail = vertical
-    ? Math.max(30, panel.clientWidth / 3 - 60)
+    ? Math.max(30, cardInner - (narrow ? 50 : 42))
     : Math.max(120, panel.clientWidth - 150);
   const unitPx = vertical
     ? Math.max(5, Math.min(22, avail / maxLen))
@@ -558,7 +560,10 @@ function benchRow(c, unit, axis) {
   const measured = placed === len;
   const units = Array.from({ length: placed }, () => h('span', { class: 'rr-track-unit' }, unitEl(unit, 'rr-track-img')));
   const row = h('div', { class: `rr-bench-row${measured ? ' measured' : ''}`, 'data-cand': c.id },
-    h('div', { class: 'rr-bench-visual' },
+    h('div', {
+      class: 'rr-bench-visual',
+      onclick: (e) => { if (!e.target.closest('.rr-track')) placeOnTrack(c); },
+    },
       h('div', { class: 'rr-bench-obj' }, imgEl(c.img, 'rr-obj-img', c.en)),
       h('div', { class: 'rr-bench-track' },
         h('button', {

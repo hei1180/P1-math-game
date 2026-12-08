@@ -3,11 +3,11 @@
 // (sentencesFor on the child's own arrangement). Grading: checkAnswer(clue, { scene, sentence }).
 // Hints: 1 the clue replays (room.wrong), 2 the things the true sentence names glow, 3 the true sentence turns green
 // and is read aloud, then the room moves on.
-import { checkAnswer, sentencesFor, truthOf } from '../../dungeon-logic.js?v=202612081536';
-import { DragBoard, SentencePanel, TaskButton, wait, reduced } from './drag.js?v=202612081536';
-import { hop } from '../art.js?v=202612081536';
-import { voice } from '../voice.js?v=202612081536';
-import { sfx } from '../sfx.js?v=202612081536';
+import { checkAnswer, sentencesFor, truthOf } from '../../dungeon-logic.js?v=202612081554';
+import { DragBoard, SentencePanel, TaskButton, wait, reduced } from './drag.js?v=202612081554';
+import { hop } from '../art.js?v=202612081554';
+import { voice } from '../voice.js?v=202612081554';
+import { sfx } from '../sfx.js?v=202612081554';
 
 export default class MakeTask {
   constructor(room, clue) {

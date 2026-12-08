@@ -37,6 +37,7 @@ html, body { height: 100%; }
   -webkit-tap-highlight-color: transparent;
 }
 button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #1c7ed6; outline-offset: 3px; }
 .hidden { display: none !important; }
 
 /* ---------------- login ---------------- */
@@ -211,7 +212,7 @@ button { font: inherit; color: inherit; }
 .rr-stage-sub { max-width: 880px; width: 100%; margin: 8px auto 0; color: #d8f3dc; font-size: 12px; font-weight: 800; text-align: center; }
 
 /* ---------------- scene ---------------- */
-.rr-stage.choose .rr-scene { height: clamp(180px, 28vh, 300px); }
+.rr-stage.choose .rr-scene { height: clamp(190px, 30vh, 300px); }
 .rr-scene {
   position: relative; flex: 0 0 auto; height: clamp(250px, 40vh, 430px); margin: 8px auto 8px;
   width: 100%; max-width: 980px; border-radius: 26px; overflow: hidden;
@@ -491,7 +492,7 @@ button { font: inherit; color: inherit; }
 .rr-bench-row.wrong { border-color: #e03131; animation: rr-shake .35s; }
 .rr-bench.width .rr-bench-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; }
 .rr-bench.height .rr-bench-row { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px; }
-.rr-bench-visual { display: flex; flex: 0 0 auto; }
+.rr-bench-visual { display: flex; flex: 0 0 auto; cursor: pointer; }
 .rr-bench.width .rr-bench-visual { flex-direction: column; align-items: flex-start; gap: 2px; width: var(--bench-visual); }
 .rr-bench.height .rr-bench-visual { flex-direction: row; align-items: flex-end; justify-content: center; gap: 6px; }
 .rr-bench-obj { display: flex; align-items: flex-end; }
@@ -645,16 +646,24 @@ button { font: inherit; color: inherit; }
   .rr-bench.width .rr-bench-info { flex-direction: column; align-items: flex-start; min-width: 0; }
   .rr-bench-info { gap: 4px; }
   .rr-bench.height .rr-bench-row { gap: 4px; padding: 6px 4px; }
-  .rr-track-actions .rr-btn { min-width: 0; padding: 4px 6px; font-size: 12px; white-space: nowrap; }
+  .rr-bench-name { font-size: 16px; }
+  .rr-track-actions { flex-direction: row; align-items: center; gap: 4px; width: 100%; }
+  .rr-track-actions .rr-btn { flex: 1 1 0; min-width: 44px; min-height: 44px; padding: 4px 4px; font-size: 14px; white-space: nowrap; }
+  .rr-bench.height .rr-track { width: max(44px, calc(var(--bench-unit) + 14px)); min-height: 44px; }
+  .rr-icon-btn { width: 44px; height: 44px; }
   .rr-btn { min-height: 46px; font-size: 15px; padding: 8px 13px; }
   .rr-stage-head { padding: 5px 6px; }
   .rr-stage-title b { font-size: 16px; }
   .rr-part-pill { font-size: 11px; padding: 5px 9px; }
   .rr-corner { right: 6px; bottom: 6px; gap: 5px; }
-  .rr-icon-btn { width: 42px; height: 42px; border-radius: 14px; font-size: 19px; }
+  .rr-icon-btn { width: 44px; height: 44px; border-radius: 14px; font-size: 19px; }
   .rr-modal-card { padding: 18px; border-radius: 24px; }
   .rr-modal-card h2 { font-size: 22px; }
   .rr-star { font-size: 40px; }
+}
+@media (max-width: 380px) {
+  .rr-track-actions { flex-direction: column; align-items: stretch; }
+  .rr-track-actions .rr-btn { width: 100%; }
 }
 @media (max-width: 430px) {
   .rr-map-title small { letter-spacing: 1px; }

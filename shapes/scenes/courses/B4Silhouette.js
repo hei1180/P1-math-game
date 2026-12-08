@@ -2,15 +2,15 @@
 // Grading is checkDrop / isPuzzleDone only. A drop that does not fit goes back to the tray and counts as a mistake.
 // Placed pieces can be picked up again (so nobody gets stuck). A piece dropped well away from the outline just goes home.
 import * as THREE from 'three';
-import { CourseScene } from '../CourseScene.js?v=202612081536';
-import { makePiece, makeOutline } from '../../models/tiles.js?v=202612081536';
-import { tween, wait, cancelTweens, motion } from '../../engine/tween.js?v=202612081536';
-import { disposeTree } from '../../engine/stage.js?v=202612081536';
-import { sfx } from '../../sfx.js?v=202612081536';
-import { voice } from '../../engine/voice.js?v=202612081536';
-import { toyColor, FONT } from '../../theme.js?v=202612081536';
-import { sparkle } from '../../fx3d.js?v=202612081536';
-import { PIECES, puzzleById, footprint, checkDrop, isPuzzleDone } from '../../../shapes-logic.js?v=202612081536';
+import { CourseScene } from '../CourseScene.js?v=202612081554';
+import { makePiece, makeOutline } from '../../models/tiles.js?v=202612081554';
+import { tween, wait, cancelTweens, motion } from '../../engine/tween.js?v=202612081554';
+import { disposeTree } from '../../engine/stage.js?v=202612081554';
+import { sfx } from '../../sfx.js?v=202612081554';
+import { voice } from '../../engine/voice.js?v=202612081554';
+import { toyColor, FONT } from '../../theme.js?v=202612081554';
+import { sparkle } from '../../fx3d.js?v=202612081554';
+import { PIECES, puzzleById, footprint, checkDrop, isPuzzleDone } from '../../../shapes-logic.js?v=202612081554';
 
 const CELL = 1;
 const GAP = 0.45;        // space between tray slots

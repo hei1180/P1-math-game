@@ -126,6 +126,18 @@ export const MIXUP_PAIRS = [
   { key: 'fb', label: '前↔後', a: 'front', b: 'back' },
   { key: 'ud', label: '上↔下', a: 'above', b: 'below' },
 ];
+/** Ribbon Rescue Rush mistake categories counted from attempt `confusions` ({item, picked}). */
+export const RIBBON_MISTAKES = [
+  { key: 'thick_thin', label: '厚↔薄' },
+  { key: 'wide_narrow', label: '闊↔窄' },
+  { key: 'tall_short', label: '高↔矮' },
+  { key: 'long_short', label: '長↔短' },
+  { key: 'heights', label: '比高矮' },
+  { key: 'order', label: '長短排序' },
+  { key: 'middleman', label: '間接比較' },
+  { key: 'near_far', label: '遠↔近' },
+  { key: 'units', label: '數單位' },
+];
 function mixupKey(c) {
   if (!c) return null;
   const want = c.item ?? c.want, picked = c.picked;
@@ -181,6 +193,7 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
     const dungeonStars = Object.fromEntries(DUNGEON_ROOMS.map((k) => [k, null]));
     const ribbonStars = Object.fromEntries(RIBBON_STAGES.map(k => [k, null]));
     const dungeonMixups = Object.fromEntries(MIXUP_PAIRS.map((m) => [m.key, 0]));
+    const ribbonMixups = Object.fromEntries(RIBBON_MISTAKES.map((m) => [m.key, 0]));
     let dungeonRush = bestByMode.dungeonRush ?? null;
     let ribbonRush = bestByMode.ribbonRush ?? null;
     for (const a of aList) {
@@ -203,6 +216,10 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
         const key = String(a.mode).replace(/^ribbon/, '');
         if (a.kind === 'level' && a.stars != null && key in ribbonStars && a.stars > (ribbonStars[key] || 0)) ribbonStars[key] = a.stars;
         if (key === 'Rush' && Number.isFinite(a.score) && a.score > (ribbonRush ?? -Infinity)) ribbonRush = a.score;
+        for (const c of Array.isArray(a.confusions) ? a.confusions : []) {
+          const k = c && (c.item ?? c.want);
+          if (k && k in ribbonMixups) ribbonMixups[k]++;
+        }
       }
       if ((a.game || gameOf(a.mode)) === 'dungeon') {
         const key = String(a.mode).replace(/^dungeon/, '');
@@ -239,6 +256,8 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
       dungeonMixups,
       ribbonStars,
       ribbonRush,
+      ribbonMixups,
+      ribbonMixupTotal: Object.values(ribbonMixups).reduce((s, n) => s + n, 0),
     });
   }
   rows.sort((a, b) => a.name.localeCompare(b.name));

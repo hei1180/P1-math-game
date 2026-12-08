@@ -367,7 +367,7 @@ button { font: inherit; color: inherit; }
 .rr-bridge.vertical {
   top: auto; bottom: 18%; left: 50%; width: 26px; height: 0; transform: translateX(-50%);
   border-radius: 4px;
-  background: url('assets/nature/ladder-crop.png') center top / 100% 70px repeat-y;
+  background: url('assets/nature/ladder-single.png') center top / 100% 70px repeat-y;
   box-shadow: 0 3px 0 rgba(0,0,0,.2);
   transition: height .55s cubic-bezier(.2,1.3,.4,1);
 }

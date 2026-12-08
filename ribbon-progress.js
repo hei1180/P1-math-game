@@ -1,7 +1,7 @@
 // Ribbon Rescue progress: Firestore ribbonProgress/{uid} + localStorage mirror, merged on load.
-import { db, player } from './shared.js?v=202612081247';
+import { db, player } from './shared.js?v=202612081536';
 import { doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
-import { emptyProgress, mergeProgress } from './ribbon-logic.js?v=202612081247';
+import { emptyProgress, mergeProgress } from './ribbon-logic.js?v=202612081536';
 
 const lsKey = uid => `ribbonProgress:${uid}`;
 const readLocal = uid => { try { return JSON.parse(localStorage.getItem(lsKey(uid)) || 'null'); } catch (e) { return null; } };

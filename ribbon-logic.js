@@ -42,7 +42,7 @@ export const STAGES = [
       recap: { zh: '崖高 4 塊積木。', en: 'The cliff is 4 blocks high.' },
       candidates: [
         { id: 'shortRope', zh: '短繩', en: 'Short rope', img: 'ribbon/assets/nature/rope-v-crop.png', length: 2 },
-        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 4 },
+        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-single.png', length: 4 },
         { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 6 },
       ],
     }],
@@ -70,7 +70,7 @@ export const STAGES = [
       recap: { zh: '瀑布崖高 5 個金幣。', en: 'The waterfall bluff is 5 gold coins high.' },
       candidates: [
         { id: 'step', zh: '石階', en: 'Stone step', img: 'ribbon/assets/nature/step-crop.png', length: 3 },
-        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 5 },
+        { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-single.png', length: 5 },
         { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 7 },
       ],
     }],
@@ -105,7 +105,7 @@ export const STAGES = [
         recap: { zh: '第一段崖高 4 塊積木。', en: 'Part 1 is 4 blocks high.' },
         candidates: [
           { id: 'step', zh: '石階', en: 'Stone step', img: 'ribbon/assets/nature/step-crop.png', length: 2 },
-          { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-crop.png', length: 4 },
+          { id: 'ladder', zh: '繩梯', en: 'Rope ladder', img: 'ribbon/assets/nature/ladder-single.png', length: 4 },
           { id: 'vine', zh: '長藤', en: 'Long vine', img: 'ribbon/assets/nature/vine.png', length: 6 },
         ],
       },

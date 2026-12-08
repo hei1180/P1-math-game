@@ -3,14 +3,14 @@
 // Six jungle stages. Every stage: measure the gap/cliff with one unit, measure three candidate
 // objects with the same unit, pick the exact fit, and the whole rescued squad crosses together.
 // Pure rules live in ../ribbon-logic.js; this file is the storybook renderer + animation.
-import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202612081247';
+import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202612081536';
 import {
   STAGES, STAGE_COUNT, SQUAD, stageById, stageMode, stageParts, partUnits,
   targetFor, lengthFor, fitOf, measureFeedback, starsFor, emptyProgress, stageStars, totalStars,
   isStageOpen, recordResult,
-} from '../ribbon-logic.js?v=202612081247';
-import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612081247';
-import { audio } from './audio.js?v=202612081247';
+} from '../ribbon-logic.js?v=202612081536';
+import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612081536';
+import { audio } from './audio.js?v=202612081536';
 
 const $ = (id) => document.getElementById(id);
 const app = () => $('app');
@@ -25,6 +25,7 @@ const state = {
   phase: 'measure',       // measure | choose | traverse
   placed: 0,
   measured: {},
+  candidateOrder: [],
   selectedUnit: null,
   selectedCandidate: null,
   hints: 0,
@@ -200,6 +201,7 @@ function resetPart() {
   state.phase = 'measure';
   state.placed = 0;
   state.measured = {};
+  state.candidateOrder = [];
   state.selectedCandidate = null;
   state.feedback = null;
   state.hintOn = false;
@@ -439,6 +441,7 @@ function chooseUnit(id) {
   state.selectedUnit = id;
   state.placed = 0;
   state.measured = {};
+  state.candidateOrder = [];
   state.selectedCandidate = null;
   state.feedback = null;
   state.hintOn = false;
@@ -497,6 +500,7 @@ function doneMeasure() {
   const fb = measureFeedback(target, state.placed);
   if (fb.exact) {
     state.feedback = null;
+    state.candidateOrder = shuffled(part.candidates.map((c) => c.id));
     state.phase = 'choose';
     state.hintOn = false;
     audio.success();
@@ -526,11 +530,26 @@ function renderChoosePanel(stage, part) {
     h('div', { class: 'rr-tray' },
       h('div', { class: 'rr-tray-piece' }, unitEl(unit, 'rr-tray-img')),
       h('div', { class: 'rr-tray-copy' }, h('b', {}, t('單位 Unit', 'Unit')), h('small', {}, unitName(unit)))),
-    h('div', { class: `rr-bench ${part.axis}` }, part.candidates.map((c) => benchRow(c, unit, part.axis))),
+    h('div', { class: `rr-bench ${part.axis}` }, orderedCandidates(part).map((c) => benchRow(c, unit, part.axis))),
     h('div', { class: 'rr-actions' },
       h('button', { class: 'rr-btn rr-btn-hint', onclick: showChooseHint }, t('💡 提示', '💡 Hint')),
       h('div', { class: 'rr-spacer' }),
       allMeasured ? h('span', { class: 'rr-small-note' }, t('三個都量好了，選一個吧！', 'All three measured — choose one!')) : null));
+}
+
+function shuffled(ids) {
+  const out = ids.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function orderedCandidates(part) {
+  if (!state.candidateOrder || state.candidateOrder.length !== part.candidates.length) return part.candidates;
+  const byId = new Map(part.candidates.map((c) => [c.id, c]));
+  return state.candidateOrder.map((id) => byId.get(id)).filter(Boolean);
 }
 
 function benchRow(c, unit, axis) {

@@ -3,15 +3,15 @@
 // 之間 'pick' clue (tap the slime between two things) after every wave. Monsters keep coming; a wrong side or a
 // monster reaching the hero resets the combo (rushHit(false)), never ends the run. Time up → bridge.rushEnd().
 // Test hook: scene.__test = { tap(side), current(), clue(), pick(id), state() }.
-import { genRush, checkAnswer } from '../../dungeon-logic.js?v=202612081247';
-import { artFrame } from '../art.js?v=202612081247';
-import { PixelStage, FLOOR_Y } from '../stage.js?v=202612081247';
-import { UI } from '../ui.js?v=202612081247';
-import { WaveField, MODE_PROMPT, FLOOR } from '../waves.js?v=202612081247';
-import { textStyle } from '../theme.js?v=202612081247';
-import { sfx } from '../sfx.js?v=202612081247';
-import { voice } from '../voice.js?v=202612081247';
-import { fx } from '../fx.js?v=202612081247';
+import { genRush, checkAnswer } from '../../dungeon-logic.js?v=202612081536';
+import { artFrame } from '../art.js?v=202612081536';
+import { PixelStage, FLOOR_Y } from '../stage.js?v=202612081536';
+import { UI } from '../ui.js?v=202612081536';
+import { WaveField, MODE_PROMPT, FLOOR } from '../waves.js?v=202612081536';
+import { textStyle } from '../theme.js?v=202612081536';
+import { sfx } from '../sfx.js?v=202612081536';
+import { voice } from '../voice.js?v=202612081536';
+import { fx } from '../fx.js?v=202612081536';
 
 const BOP_PTS = 10, PICK_PTS = 20;
 const MODE_TOAST = { lr: ['左面和右面', 'Left and right'], ud: ['上面和下面', 'Up and down'], mix: ['左右上下', 'All four'] };

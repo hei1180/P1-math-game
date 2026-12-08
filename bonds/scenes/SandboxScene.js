@@ -1,12 +1,12 @@
 // Dev sandbox for the Rod / Tray / Board objects: bonds.html?dev&sandbox
 // Test hooks: scene.ask(type, n, a) sets a specific question; scene.board, scene.tray, scene.q, scene.mistakes.
-import { genBuild, genBreak, trayFor, makeTenMove } from '../../bonds-logic.js?v=202612081554';
-import { FONT, WORLD_THEME } from '../theme.js?v=202612081554';
-import { fx } from '../fx.js?v=202612081554';
-import { sfx } from '../sfx.js?v=202612081554';
-import { Board } from '../ui/Board.js?v=202612081554';
-import { Tray } from '../ui/Tray.js?v=202612081554';
-import { DPR } from '../ui/Rod.js?v=202612081554';
+import { genBuild, genBreak, trayFor, makeTenMove } from '../../bonds-logic.js?v=202612090027';
+import { FONT, WORLD_THEME } from '../theme.js?v=202612090027';
+import { fx } from '../fx.js?v=202612090027';
+import { sfx } from '../sfx.js?v=202612090027';
+import { Board } from '../ui/Board.js?v=202612090027';
+import { Tray } from '../ui/Tray.js?v=202612090027';
+import { DPR } from '../ui/Rod.js?v=202612090027';
 
 const RIGHT_DOM = 190; // DOM test badge + mute + admin buttons, top-right
 

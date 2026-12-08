@@ -3,8 +3,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, signInWithPopup, signOut, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { DEFAULT_TROPHY, TROPHY_ICON, TROPHY_LABEL, trophyFor, validateCutoffs } from './trophy.js?v=202612081554';
-import { gameOf, modeLabel } from './labels.js?v=202612081554';
+import { DEFAULT_TROPHY, TROPHY_ICON, TROPHY_LABEL, trophyFor, validateCutoffs } from './trophy.js?v=202612090027';
+import { gameOf, modeLabel } from './labels.js?v=202612090027';
 
 export { TROPHY_ICON, TROPHY_LABEL };
 
@@ -254,11 +254,11 @@ function timeLimitOf(modeKey) {
  * Accuracy % from engine; the best-score doc is saved only if higher than stored,
  * but every finished game is logged as an attempt. Returns accuracy.
  */
-export async function saveScore(modeKey) {
+export async function saveScore(modeKey, extra = {}) {
   const accuracy = engine.totalAttempts ? Math.round(engine.correctAttempts / engine.totalAttempts * 100) : 0;
   if (session.testMode) return accuracy; // teacher testing: never touch scores
   // Not awaited: the attempt log must never hold up (or break) the end-of-game flow.
-  logAttempt({ game: gameOf(modeKey), mode: modeKey, kind: 'timed', score: engine.score, accuracy, maxCombo: engine.maxCombo, durationSec: timeLimitOf(modeKey) });
+  logAttempt({ ...extra, game: gameOf(modeKey), mode: modeKey, kind: 'timed', score: engine.score, accuracy, maxCombo: engine.maxCombo, durationSec: timeLimitOf(modeKey) });
   if (engine.score > (player.highScores[modeKey] || 0)) player.highScores[modeKey] = engine.score;
   try {
     const ref = doc(db, 'scores', `${player.uid}_${modeKey}`);

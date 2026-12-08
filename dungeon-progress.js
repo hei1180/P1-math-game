@@ -1,8 +1,8 @@
 // Treasure Dungeon progress: Firestore dungeonProgress/{uid} + localStorage mirror, merged on load.
 // Class-gallery entries live in dungeonGallery/{uid} (validated by validateGalleryEntry in dungeon-logic.js).
-import { db, player } from './shared.js?v=202612081554';
+import { db, player } from './shared.js?v=202612090027';
 import { doc, getDoc, setDoc, getDocs, collection, query, where, limit, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
-import { emptyProgress, mergeProgress, validateGalleryEntry } from './dungeon-logic.js?v=202612081554';
+import { emptyProgress, mergeProgress, validateGalleryEntry } from './dungeon-logic.js?v=202612090027';
 
 const lsKey = uid => `dungeonProgress:${uid}`;
 const readLocal = uid => { try { return JSON.parse(localStorage.getItem(lsKey(uid)) || 'null'); } catch (e) { return null; } };

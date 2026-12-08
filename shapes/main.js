@@ -1,16 +1,16 @@
 // Robot Workshop entry: DOM shell wiring, bridge to shared.js, three.js boot.
 import { signIn, onUser, player, settings, session, enterTestMode, initAudio, engine, resetEngine, registerHit, endFever,
-         startTimer, stopTimer, saveScore, renderLeaderboard, showRankPopup, mountTeacherModal, sharedSound, logAttempt, isTeacherEmail } from '../shared.js?v=202612081554';
-import { recordResult, validateGalleryEntry, ZONES, lcg, SLOTS, BASIC_PART, markSeen } from '../shapes-logic.js?v=202612081554';
-import { loadProgress, saveProgress, loadGallery, saveGalleryEntry, setGalleryHidden } from '../shapes-progress.js?v=202612081554';
-import { sfx } from './sfx.js?v=202612081554';
-import { voice } from './engine/voice.js?v=202612081554';
-import { motion } from './engine/tween.js?v=202612081554';
-import { Stage } from './engine/stage.js?v=202612081554';
-import { Input } from './engine/input.js?v=202612081554';
-import { SceneManager } from './engine/scenes.js?v=202612081554';
-import { ui } from './ui/overlay.js?v=202612081554';
-import { SCENES } from './scenes/index.js?v=202612081554';
+         startTimer, stopTimer, saveScore, renderLeaderboard, showRankPopup, mountTeacherModal, sharedSound, logAttempt, isTeacherEmail } from '../shared.js?v=202612090027';
+import { recordResult, validateGalleryEntry, ZONES, lcg, SLOTS, BASIC_PART, markSeen } from '../shapes-logic.js?v=202612090027';
+import { loadProgress, saveProgress, loadGallery, saveGalleryEntry, setGalleryHidden } from '../shapes-progress.js?v=202612090027';
+import { sfx } from './sfx.js?v=202612090027';
+import { voice } from './engine/voice.js?v=202612090027';
+import { motion } from './engine/tween.js?v=202612090027';
+import { Stage } from './engine/stage.js?v=202612090027';
+import { Input } from './engine/input.js?v=202612090027';
+import { SceneManager } from './engine/scenes.js?v=202612090027';
+import { ui } from './ui/overlay.js?v=202612090027';
+import { SCENES } from './scenes/index.js?v=202612090027';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);

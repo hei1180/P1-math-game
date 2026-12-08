@@ -1,7 +1,7 @@
 // Scene base class and manager. ctx = { stage, input, ui, bridge, go }.
 import * as THREE from 'three';
-import { disposeTree } from './stage.js?v=202612081554';
-import { cancelTweens } from './tween.js?v=202612081554';
+import { disposeTree } from './stage.js?v=202612090027';
+import { cancelTweens } from './tween.js?v=202612090027';
 
 export class Scene {
   constructor(ctx) {

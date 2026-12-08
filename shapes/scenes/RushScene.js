@@ -9,18 +9,18 @@
 // (rank popup, then leaderboard; closing it goes to the Workshop). ⬅ during play: bridge.rushAbort() then the Workshop.
 // Everything lives in the z = 0 plane (a side view), so dragging tracks the finger exactly.
 import * as THREE from 'three';
-import { Scene } from '../engine/scenes.js?v=202612081554';
-import { tween, wait, motion } from '../engine/tween.js?v=202612081554';
-import { disposeTree } from '../engine/stage.js?v=202612081554';
-import { sfx } from '../sfx.js?v=202612081554';
-import { voice } from '../engine/voice.js?v=202612081554';
-import { FONT, SCENE, TOY_COLORS, toyColor } from '../theme.js?v=202612081554';
-import { sparkle, puff } from '../fx3d.js?v=202612081554';
-import { makeSolid } from '../models/solids.js?v=202612081554';
-import { makeTile } from '../models/tiles.js?v=202612081554';
-import { makeObject } from '../models/objects.js?v=202612081554';
-import { faceTexture } from '../models/faces.js?v=202612081554';
-import { FAMILIES, FAMILY, TILE_ANSWERS, ANSWER_TEXT, genRush3d, genRush2d, shuffle } from '../../shapes-logic.js?v=202612081554';
+import { Scene } from '../engine/scenes.js?v=202612090027';
+import { tween, wait, motion } from '../engine/tween.js?v=202612090027';
+import { disposeTree } from '../engine/stage.js?v=202612090027';
+import { sfx } from '../sfx.js?v=202612090027';
+import { voice } from '../engine/voice.js?v=202612090027';
+import { FONT, SCENE, TOY_COLORS, toyColor } from '../theme.js?v=202612090027';
+import { sparkle, puff } from '../fx3d.js?v=202612090027';
+import { makeSolid } from '../models/solids.js?v=202612090027';
+import { makeTile } from '../models/tiles.js?v=202612090027';
+import { makeObject } from '../models/objects.js?v=202612090027';
+import { faceTexture } from '../models/faces.js?v=202612090027';
+import { FAMILIES, FAMILY, TILE_ANSWERS, ANSWER_TEXT, genRush3d, genRush2d, shuffle } from '../../shapes-logic.js?v=202612090027';
 
 // ---- layout (x right, y up) ----
 const BELT = { x0: -4.3, x1: 3.9, top: 3.3, h: 0.35 };       // belt: left end, right end (items fall off here), top surface height

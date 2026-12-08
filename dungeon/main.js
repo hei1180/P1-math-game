@@ -1,22 +1,22 @@
 // Treasure Dungeon entry: DOM shell wiring, the bridge to shared.js / Firestore, Phaser boot.
 // The bridge is the only link between scenes and shared.js; scenes read it with this.registry.get('bridge').
 import { signIn, onUser, player, settings, session, enterTestMode, initAudio, engine, resetEngine, registerHit, endFever,
-         startTimer, stopTimer, saveScore, renderLeaderboard, showRankPopup, mountTeacherModal, sharedSound, logAttempt, isTeacherEmail } from '../shared.js?v=202612081554';
-import { lcg, recordResult, levelFor, roomByKey, roomsOf } from '../dungeon-logic.js?v=202612081554';
-import { loadProgress, saveProgress, loadGallery, saveGalleryEntry, setGalleryHidden } from '../dungeon-progress.js?v=202612081554';
-import { sfx } from './sfx.js?v=202612081554';
-import { voice } from './voice.js?v=202612081554';
-import { fx } from './fx.js?v=202612081554';
-import { scaleConfig, installHiDPI } from '../bonds/hidpi.js?v=202612081554';
-import { BootScene } from './scenes/BootScene.js?v=202612081554';
-import { MapScene } from './scenes/MapScene.js?v=202612081554';
-import { MakeHeroScene } from './scenes/MakeHeroScene.js?v=202612081554';
-import { ShopScene } from './scenes/ShopScene.js?v=202612081554';
-import { GalleryScene } from './scenes/GalleryScene.js?v=202612081554';
-import { RoomScene } from './RoomScene.js?v=202612081554';
-import { WavesScene } from './scenes/WavesScene.js?v=202612081554';
-import { RushScene } from './scenes/RushScene.js?v=202612081554';
-import * as SandboxMod from './scenes/SandboxScene.js?v=202612081554';
+         startTimer, stopTimer, saveScore, renderLeaderboard, showRankPopup, mountTeacherModal, sharedSound, logAttempt, isTeacherEmail } from '../shared.js?v=202612090027';
+import { lcg, recordResult, levelFor, roomByKey, roomsOf } from '../dungeon-logic.js?v=202612090027';
+import { loadProgress, saveProgress, loadGallery, saveGalleryEntry, setGalleryHidden } from '../dungeon-progress.js?v=202612090027';
+import { sfx } from './sfx.js?v=202612090027';
+import { voice } from './voice.js?v=202612090027';
+import { fx } from './fx.js?v=202612090027';
+import { scaleConfig, installHiDPI } from '../bonds/hidpi.js?v=202612090027';
+import { BootScene } from './scenes/BootScene.js?v=202612090027';
+import { MapScene } from './scenes/MapScene.js?v=202612090027';
+import { MakeHeroScene } from './scenes/MakeHeroScene.js?v=202612090027';
+import { ShopScene } from './scenes/ShopScene.js?v=202612090027';
+import { GalleryScene } from './scenes/GalleryScene.js?v=202612090027';
+import { RoomScene } from './RoomScene.js?v=202612090027';
+import { WavesScene } from './scenes/WavesScene.js?v=202612090027';
+import { RushScene } from './scenes/RushScene.js?v=202612090027';
+import * as SandboxMod from './scenes/SandboxScene.js?v=202612090027';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);

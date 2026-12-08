@@ -4,8 +4,8 @@
 //   api.partial(msg)            a correct inner step (count-on finished, one card equation found…)
 //   api.say(msg)                buddy speaks without judging
 // and returns { reveal() } — the last scaffold rung: show the right answer so the child can finish errorlessly.
-import { eqMatches, eqIsTrue } from '../picnic-logic.js?v=202612081554';
-import { audio } from './audio.js?v=202612081554';
+import { eqMatches, eqIsTrue } from '../picnic-logic.js?v=202612090027';
+import { audio } from './audio.js?v=202612090027';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);

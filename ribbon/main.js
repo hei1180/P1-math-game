@@ -7,14 +7,14 @@ import {
   signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt,
   initAudio, resetEngine, startTimer, stopTimer, endFever, registerHit, saveScore,
   showRankPopup, renderLeaderboard, engine, sharedSound, spawnParticle,
-} from '../shared.js?v=202612090012';
+} from '../shared.js?v=202612090027';
 import {
   STAGES, STAGE_COUNT, SQUAD, stageById, stageMode, stageParts, partUnits,
   targetFor, lengthFor, fitOf, measureFeedback, starsFor, emptyProgress, stageStars, totalStars,
   isStageOpen, recordResult, isRushOpen, genRushQuestion, checkRushAnswer,
-} from '../ribbon-logic.js?v=202612090012';
-import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612090012';
-import { audio } from './audio.js?v=202612090012';
+} from '../ribbon-logic.js?v=202612090027';
+import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612090027';
+import { audio } from './audio.js?v=202612090027';
 
 const $ = (id) => document.getElementById(id);
 const app = () => $('app');
@@ -1037,20 +1037,10 @@ function finishRush() {
   stopTimer();
   endFever();
   $('hud')?.classList.add('hidden');
-  if (rush && rush.confusions.length && !testMode()) {
-    // Include confusions on the timed attempt record
-    logAttempt({
-      game: 'ribbon', mode: 'ribbonRush', kind: 'timed',
-      score: engine.score,
-      accuracy: engine.totalAttempts ? Math.round(engine.correctAttempts / engine.totalAttempts * 100) : 0,
-      maxCombo: engine.maxCombo,
-      durationSec: Number(settings.ribbonTimeLimit) || 60,
-      confusions: rush.confusions,
-    });
-  }
   audio.fanfare();
   confetti();
-  saveScore('ribbonRush').then(() => showRankPopup(engine.score, showRushLeaderboard));
+  const extra = rush && rush.confusions.length ? { confusions: rush.confusions } : {};
+  saveScore('ribbonRush', extra).then(() => showRankPopup(engine.score, showRushLeaderboard));
 }
 
 function submitRushAnswer(ans, event) {

@@ -10,16 +10,16 @@
 //  'wide' both zones side by side (landscape), 'stack' zones in two rows of five (tablets), 'tall' a 3-column snake (phone portrait).
 // The robot's name chip, the trophy and home buttons are DOM (in #ui, like BootScene) so they stay big and crisp.
 import * as THREE from 'three';
-import { Scene } from '../engine/scenes.js?v=202612081554';
-import { tween, wait, motion } from '../engine/tween.js?v=202612081554';
-import { disposeTree, blobShadow } from '../engine/stage.js?v=202612081554';
-import { voice } from '../engine/voice.js?v=202612081554';
-import { FONT, SCENE, toyColor } from '../theme.js?v=202612081554';
-import { sfx } from '../sfx.js?v=202612081554';
-import { sparkle, confetti } from '../fx3d.js?v=202612081554';
-import { makeRobot } from '../models/robot.js?v=202612081554';
-import { makeSolid, blink } from '../models/solids.js?v=202612081554';
-import { COURSES, ZONES, PARTS, LOOK_INFO, unseenItems, lcg, nextCourse, robotName, isCourseOpen, isRushOpen, isBossOpen, isZoneOpen, isZoneCleared } from '../../shapes-logic.js?v=202612081554';
+import { Scene } from '../engine/scenes.js?v=202612090027';
+import { tween, wait, motion } from '../engine/tween.js?v=202612090027';
+import { disposeTree, blobShadow } from '../engine/stage.js?v=202612090027';
+import { voice } from '../engine/voice.js?v=202612090027';
+import { FONT, SCENE, toyColor } from '../theme.js?v=202612090027';
+import { sfx } from '../sfx.js?v=202612090027';
+import { sparkle, confetti } from '../fx3d.js?v=202612090027';
+import { makeRobot } from '../models/robot.js?v=202612090027';
+import { makeSolid, blink } from '../models/solids.js?v=202612090027';
+import { COURSES, ZONES, PARTS, LOOK_INFO, unseenItems, lcg, nextCourse, robotName, isCourseOpen, isRushOpen, isBossOpen, isZoneOpen, isZoneCleared } from '../../shapes-logic.js?v=202612090027';
 
 // ------------------------------------------------------------------ stations
 const ZONE_COLOR = { a: 0xf59e0b, b: 0x0ea5e9 };

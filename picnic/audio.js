@@ -1,6 +1,6 @@
 // Picnic Park sounds (tiny Web Audio synth) and Cantonese read-aloud (speechSynthesis, zh-HK when available).
 // One 🔊 switch mutes both. Call audio.unlock() on the first user gesture.
-import { speakable } from '../picnic-logic.js?v=202612081554';
+import { speakable } from '../picnic-logic.js?v=202612090027';
 
 const AC = window.AudioContext || window.webkitAudioContext;
 let ctx = null;

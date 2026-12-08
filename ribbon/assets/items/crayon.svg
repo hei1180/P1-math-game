@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 60">
+  <defs>
+    <linearGradient id="crB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#74C0FC"/>
+      <stop offset="55%" stop-color="#339AF0"/>
+      <stop offset="100%" stop-color="#1C7ED6"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="154" height="40" rx="8" fill="url(#crB)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- Paper wrapper -->
+  <rect x="34" y="10" width="98" height="40" fill="#D0EBFF" stroke="#4A3123" stroke-width="4"/>
+  <rect x="46" y="12" width="10" height="36" fill="#1C7ED6"/>
+  <rect x="110" y="12" width="10" height="36" fill="#1C7ED6"/>
+  <ellipse cx="83" cy="30" rx="16" ry="9" fill="#339AF0" opacity="0.8"/>
+  <!-- Wax tip -->
+  <polygon points="160,12 204,24 204,36 160,48" fill="url(#crB)" stroke="#4A3123" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

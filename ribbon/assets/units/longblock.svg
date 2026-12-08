@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 92">
+  <defs>
+    <linearGradient id="lbWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC078"/>
+      <stop offset="55%" stop-color="#FF922B"/>
+      <stop offset="100%" stop-color="#D9480F"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="188" height="72" rx="18" fill="url(#lbWood)" stroke="#4A3123" stroke-width="5.5"/>
+  <rect x="16" y="19" width="168" height="54" rx="11" fill="#FFA94D" opacity="0.6"/>
+  <path d="M22 23 H178" stroke="#FFF4E6" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="100" y1="18" x2="100" y2="74" stroke="#B84B0A" stroke-width="3" stroke-dasharray="5 5" opacity="0.55"/>
+  <circle cx="56" cy="46" r="11" fill="#FFF3BF" stroke="#B84B0A" stroke-width="3"/>
+  <circle cx="144" cy="46" r="11" fill="#FFF3BF" stroke="#B84B0A" stroke-width="3"/>
+</svg>

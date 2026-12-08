@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="parRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#E03131"/>
+    </linearGradient>
+    <linearGradient id="parWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD43B"/>
+      <stop offset="55%" stop-color="#38D9A9"/>
+      <stop offset="100%" stop-color="#228BE6"/>
+    </linearGradient>
+  </defs>
+  <!-- Tail feathers -->
+  <path d="M70 132 L62 153 L76 146 L82 156 L92 146 L100 152 L92 132 Z" fill="#228BE6" stroke="#4A3123" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head Crest Feathers -->
+  <path d="M76 34 Q68 12 82 22 Q88 10 92 26 Q102 18 96 36 Z" fill="#FFD43B" stroke="#4A3123" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Little Feet -->
+  <path d="M64 139 L58 149 M64 139 L65 150 M64 139 L71 149" stroke="#F08C00" stroke-width="5" stroke-linecap="round"/>
+  <path d="M96 139 L90 149 M96 139 L96 150 M96 139 L103 149" stroke="#F08C00" stroke-width="5" stroke-linecap="round"/>
+  <!-- Plump Body -->
+  <ellipse cx="80" cy="112" rx="35" ry="33" fill="url(#parRed)" stroke="#4A3123" stroke-width="4.5"/>
+  <ellipse cx="80" cy="117" rx="22" ry="22" fill="#FFE3E3" opacity="0.9"/>
+  <!-- Cute spread colorful wings -->
+  <path d="M48 96 Q24 98 30 122 Q40 132 54 120 Z" fill="url(#parWing)" stroke="#4A3123" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M112 96 Q136 98 130 122 Q120 132 106 120 Z" fill="url(#parWing)" stroke="#4A3123" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="80" cy="68" r="35" fill="url(#parRed)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- White Eye Patches -->
+  <ellipse cx="62" cy="68" rx="14" ry="13" fill="#FFFDF9"/>
+  <ellipse cx="98" cy="68" rx="14" ry="13" fill="#FFFDF9"/>
+  <!-- Rosy Cheeks -->
+  <ellipse cx="52" cy="79" rx="7" ry="4.5" fill="#FFA8A8" opacity="0.8"/>
+  <ellipse cx="108" cy="79" rx="7" ry="4.5" fill="#FFA8A8" opacity="0.8"/>
+  <!-- Eyes -->
+  <circle cx="64" cy="67" r="6" fill="#4A3123"/>
+  <circle cx="62" cy="64.5" r="2.3" fill="#FFFFFF"/>
+  <circle cx="96" cy="67" r="6" fill="#4A3123"/>
+  <circle cx="94" cy="64.5" r="2.3" fill="#FFFFFF"/>
+  <!-- Cute Curved Yellow Beak -->
+  <path d="M71 72 Q80 65 89 72 Q88 86 80 90 Q72 86 71 72 Z" fill="#FFD43B" stroke="#4A3123" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M73 79 Q80 83 87 79" fill="none" stroke="#4A3123" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

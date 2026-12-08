@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76">
+  <defs>
+    <linearGradient id="plkWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6B17E"/>
+      <stop offset="50%" stop-color="#C68642"/>
+      <stop offset="100%" stop-color="#9C622B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="352" height="60" rx="14" fill="url(#plkWood)" stroke="#4A3123" stroke-width="5"/>
+  <path d="M20 18 H340" stroke="#F8DFC0" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Subtle wood grain -->
+  <path d="M56 34 Q110 28 164 35 T290 33" fill="none" stroke="#8C531E" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M84 52 Q150 58 220 50 T315 53" fill="none" stroke="#8C531E" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <!-- Sturdy end bolts -->
+  <circle cx="28" cy="38" r="8" fill="#8C531E" stroke="#4A3123" stroke-width="3.2"/>
+  <circle cx="26" cy="36" r="2.5" fill="#F8DFC0" opacity="0.7"/>
+  <circle cx="332" cy="38" r="8" fill="#8C531E" stroke="#4A3123" stroke-width="3.2"/>
+  <circle cx="330" cy="36" r="2.5" fill="#F8DFC0" opacity="0.7"/>
+</svg>

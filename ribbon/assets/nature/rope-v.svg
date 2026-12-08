@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 320">
+  <defs>
+    <linearGradient id="rpV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F6D59B"/>
+      <stop offset="55%" stop-color="#DDA15E"/>
+      <stop offset="100%" stop-color="#BC6C25"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="8" width="28" height="304" rx="14" fill="url(#rpV)" stroke="#4A3123" stroke-width="4.5"/>
+  <g stroke="#4A3123" stroke-width="3.2" stroke-linecap="round" opacity="0.75">
+    <path d="M17 44 L43 56M17 72 L43 84M17 100 L43 112M17 128 L43 140M17 156 L43 168M17 184 L43 196M17 212 L43 224M17 240 L43 252M17 268 L43 280"/>
+  </g>
+  <!-- Climbing knots -->
+  <rect x="10" y="6" width="40" height="22" rx="10" fill="#E9B872" stroke="#4A3123" stroke-width="4.2"/>
+  <rect x="10" y="149" width="40" height="22" rx="10" fill="#E9B872" stroke="#4A3123" stroke-width="4.2"/>
+  <rect x="10" y="292" width="40" height="22" rx="10" fill="#E9B872" stroke="#4A3123" stroke-width="4.2"/>
+</svg>

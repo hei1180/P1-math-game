@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64">
+  <defs>
+    <linearGradient id="bamG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9E34B"/>
+      <stop offset="50%" stop-color="#74B816"/>
+      <stop offset="100%" stop-color="#5C940D"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="332" height="44" rx="14" fill="url(#bamG)" stroke="#4A3123" stroke-width="4.5"/>
+  <path d="M18 20 H322" stroke="#D8F5A2" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Bamboo joints -->
+  <g fill="#E9FAC8" stroke="#4A3123" stroke-width="3.5">
+    <rect x="82" y="7" width="12" height="50" rx="5"/>
+    <rect x="164" y="7" width="12" height="50" rx="5"/>
+    <rect x="246" y="7" width="12" height="50" rx="5"/>
+  </g>
+  <!-- Rope bindings -->
+  <path d="M24 10 V54 M316 10 V54" stroke="#DDA15E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M24 10 V54 M316 10 V54" stroke="#4A3123" stroke-width="2.5" stroke-dasharray="6 6"/>
+</svg>

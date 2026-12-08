@@ -182,6 +182,7 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
     const ribbonStars = Object.fromEntries(RIBBON_STAGES.map(k => [k, null]));
     const dungeonMixups = Object.fromEntries(MIXUP_PAIRS.map((m) => [m.key, 0]));
     let dungeonRush = bestByMode.dungeonRush ?? null;
+    let ribbonRush = bestByMode.ribbonRush ?? null;
     for (const a of aList) {
       const g = byGame[a.game || gameOf(a.mode)];
       if (!g) continue;
@@ -198,9 +199,10 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
         const key = String(a.mode).replace(/^picnic/, '');
         if (key in picnicStars && a.stars > (picnicStars[key] || 0)) picnicStars[key] = a.stars;
       }
-      if ((a.game || gameOf(a.mode)) === 'ribbon' && a.kind === 'level' && a.stars != null) {
+      if ((a.game || gameOf(a.mode)) === 'ribbon') {
         const key = String(a.mode).replace(/^ribbon/, '');
-        if (key in ribbonStars && a.stars > (ribbonStars[key] || 0)) ribbonStars[key] = a.stars;
+        if (a.kind === 'level' && a.stars != null && key in ribbonStars && a.stars > (ribbonStars[key] || 0)) ribbonStars[key] = a.stars;
+        if (key === 'Rush' && Number.isFinite(a.score) && a.score > (ribbonRush ?? -Infinity)) ribbonRush = a.score;
       }
       if ((a.game || gameOf(a.mode)) === 'dungeon') {
         const key = String(a.mode).replace(/^dungeon/, '');
@@ -236,6 +238,7 @@ export function buildOverviewRows({ attempts = [], scores = [], bondsProgress = 
       dungeonRush,
       dungeonMixups,
       ribbonStars,
+      ribbonRush,
     });
   }
   rows.sort((a, b) => a.name.localeCompare(b.name));

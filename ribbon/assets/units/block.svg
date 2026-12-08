@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="blkWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="55%" stop-color="#F6B44E"/>
+      <stop offset="100%" stop-color="#E08E2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="22" fill="url(#blkWood)" stroke="#4A3123" stroke-width="6"/>
+  <rect x="16" y="16" width="88" height="88" rx="14" fill="#FFD166" opacity="0.55"/>
+  <path d="M18 22 H102" stroke="#FFF8DB" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="60,30 68,48 88,50 73,63 77,82 60,72 43,82 47,63 32,50 52,48" fill="#FFF3BF" stroke="#B86B14" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 320">
+  <defs>
+    <linearGradient id="ladRung" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6B17E"/>
+      <stop offset="100%" stop-color="#B07234"/>
+    </linearGradient>
+  </defs>
+  <!-- Left & Right braided rope rails -->
+  <rect x="14" y="4" width="14" height="312" rx="7" fill="#DDA15E" stroke="#4A3123" stroke-width="4"/>
+  <rect x="76" y="4" width="14" height="312" rx="7" fill="#DDA15E" stroke="#4A3123" stroke-width="4"/>
+  <!-- 5 sturdy wooden rungs -->
+  <g fill="url(#ladRung)" stroke="#4A3123" stroke-width="4">
+    <rect x="6" y="26" width="92" height="20" rx="8"/>
+    <rect x="6" y="88" width="92" height="20" rx="8"/>
+    <rect x="6" y="150" width="92" height="20" rx="8"/>
+    <rect x="6" y="212" width="92" height="20" rx="8"/>
+    <rect x="6" y="274" width="92" height="20" rx="8"/>
+  </g>
+  <!-- Lashings -->
+  <g fill="#F6D59B" stroke="#4A3123" stroke-width="2.5">
+    <rect x="15" y="24" width="12" height="24" rx="4"/><rect x="77" y="24" width="12" height="24" rx="4"/>
+    <rect x="15" y="86" width="12" height="24" rx="4"/><rect x="77" y="86" width="12" height="24" rx="4"/>
+    <rect x="15" y="148" width="12" height="24" rx="4"/><rect x="77" y="148" width="12" height="24" rx="4"/>
+    <rect x="15" y="210" width="12" height="24" rx="4"/><rect x="77" y="210" width="12" height="24" rx="4"/>
+    <rect x="15" y="272" width="12" height="24" rx="4"/><rect x="77" y="272" width="12" height="24" rx="4"/>
+  </g>
+</svg>

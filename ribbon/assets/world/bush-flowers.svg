@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86">
+  <path d="M16 78 C6 78 6 54 22 48 C22 24 46 14 66 24 C80 10 112 16 116 42 C134 46 136 78 120 78 Z"
+    fill="#51CF66" stroke="#4A3123" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M28 74 C24 62 42 52 56 58 C68 46 96 50 104 66 C112 68 114 74 108 74 Z" fill="#40C057" opacity="0.6"/>
+  <!-- Cute tiny flowers -->
+  <circle cx="44" cy="48" r="6" fill="#FFE066" stroke="#4A3123" stroke-width="2.2"/>
+  <circle cx="88" cy="40" r="6.5" fill="#FFA8C5" stroke="#4A3123" stroke-width="2.2"/>
+  <circle cx="104" cy="60" r="5.5" fill="#FFF9DB" stroke="#4A3123" stroke-width="2.2"/>
+</svg>

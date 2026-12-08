@@ -4,33 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Ribbon Rescue 繩索救援</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="shared.css?v=202612081554">
-    <link rel="stylesheet" href="ribbon/ribbon.css?v=202612081554">
+    <link rel="stylesheet" href="shared.css?v=202612090012">
+    <link rel="stylesheet" href="ribbon/ribbon.css?v=202612090012">
 </head>
 <body class="rr-body">
     <div id="loginScreen" class="rr-login">
         <div class="rr-login-sun"></div>
-        <div class="rr-login-leaf l1">🌿</div>
-        <div class="rr-login-leaf l2">🍃</div>
-        <div class="rr-login-leaf l3">🌿</div>
-        <h1 class="rr-login-title">🎀 Ribbon Rescue<br><span>繩索救援</span></h1>
-        <p class="rr-login-sub">長度和距離 · 自訂單位<br><small>Length &amp; distance · non-standard units</small></p>
-        <div id="loginSpinner" class="spinner"></div>
-        <button id="loginBtn" class="rr-btn rr-btn-primary hidden">Login with Google</button>
-        <a href="index.html" class="rr-login-back">⬅ Back to games</a>
-    </div>
-
-    <div id="gameScreen" class="rr-game hidden">
-        <div id="app" class="rr-app"></div>
-        <div id="cornerBtns" class="rr-corner">
-            <div class="test-badge hidden rr-test-badge">🧪 Test</div>
-            <button id="langBtn" class="rr-icon-btn" aria-label="Language">EN</button>
-            <button id="muteBtn" class="rr-icon-btn" aria-label="Sound">🔊</button>
-            <button id="adminBtn" class="rr-icon-btn rr-admin" aria-label="Teacher">⚙️</button>
+        <img class="rr-login-cloud rr-cloud-1" src="ribbon/assets/world/cloud.svg?v=202612090012" alt="" draggable="false">
+        <img class="rr-login-cloud rr-cloud-2" src="ribbon/assets/world/cloud.svg?v=202612090012" alt="" draggable="false">
+        <img class="rr-login-bush b1" src="ribbon/assets/world/bush-flowers.svg" alt="" draggable="false">
+        <img class="rr-login-bush b2" src="ribbon/assets/world/bush-flowers.svg" alt="" draggable="false">
+        <div class="rr-login-card">
+            <div class="rr-login-heroes">
+                <img class="rr-login-hero h-rabbit" src="ribbon/assets/animals/rabbit.svg" alt="Rabbit" draggable="false">
+                <img class="rr-login-bow" src="ribbon/assets/world/ribbon-bow.svg" alt="" draggable="false">
+                <img class="rr-login-hero h-dog" src="ribbon/assets/animals/dog.svg" alt="Dog" draggable="false">
+            </div>
+            <h1 class="rr-login-title">Ribbon Rescue<br><span>繩索救援</span></h1>
+            <p class="rr-login-sub">長度和距離 · 自訂單位<br><small>Length &amp; distance · non-standard units</small></p>
+            <div id="loginSpinner" class="spinner"></div>
+            <button id="loginBtn" class="rr-btn rr-btn-primary hidden">Login with Google</button>
+            <a href="index.html" class="rr-login-back">← Back to games</a>
         </div>
     </div>
 
-    <script type="module" src="ribbon/main.js?v=202612081554"></script>
+    <div id="gameScreen" class="rr-game hidden">
+        <div id="hud" class="rr-rush-hud hidden">
+            <button id="rushQuitBtn" class="rr-back" aria-label="返回地圖 Back">←</button>
+            <div class="rr-hud-pill time">⏱ <span id="timerDisplay">60</span>s</div>
+            <div class="rr-hud-pill score">⭐ <span id="scoreDisplay">0</span></div>
+            <div class="rr-hud-pill combo">🔥 <span id="comboDisplay">0</span></div>
+            <div id="feverOverlayText" class="rr-hud-fever">⚡ x2</div>
+        </div>
+        <div id="app" class="rr-app"></div>
+        <div id="cornerBtns" class="rr-corner">
+            <div class="test-badge hidden rr-test-badge">Test</div>
+            <button id="langBtn" class="rr-icon-btn" aria-label="Language">EN</button>
+            <button id="muteBtn" class="rr-icon-btn" aria-label="Sound" title="Sound">🔊</button>
+            <button id="adminBtn" class="rr-icon-btn rr-admin" aria-label="Teacher" title="Teacher">⚙️</button>
+        </div>
+    </div>
+
+    <div id="rankPopup">
+        <h2 class="text-3xl md:text-5xl mb-4 text-center font-bold px-4">完成！Finished!</h2>
+        <div id="rankScore" class="text-4xl md:text-6xl font-bold mb-4"></div>
+        <div id="rankTrophy" class="rank-anim px-4"></div>
+    </div>
+
+    <div id="leaderboardScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md">
+        <div id="lbCard" class="relative w-full max-w-md max-h-[92dvh] flex flex-col bg-[#FFFDF5] rounded-3xl shadow-2xl border-4 border-amber-300 overflow-hidden">
+            <button id="lbClose" aria-label="Close 關閉" class="rr-back absolute top-2 right-2 z-10">✕</button>
+            <h1 class="flex-none bg-emerald-600 text-white text-2xl md:text-3xl font-black text-center py-4 px-12 whitespace-nowrap">🏆 森林快手榜</h1>
+            <div class="flex flex-none text-sm md:text-base">
+                <button id="tab-ribbonRush" class="flex-1 py-3 font-bold bg-white text-purple-600" data-lb="ribbonRush">⚡ 森林量度快手 Rush</button>
+            </div>
+            <div class="flex-1 min-h-0 overflow-y-auto p-4 md:p-5">
+                <table class="w-full text-left text-sm md:text-base"><thead><tr class="text-gray-400 border-b-2"><th>Rank</th><th>Name</th><th>Score</th></tr></thead><tbody id="leaderboardBody"></tbody></table>
+            </div>
+            <div class="flex-none flex justify-center p-3 border-t-2 border-amber-100">
+                <button id="lbBack" class="rr-btn rr-btn-primary">回到地圖 Back to Map</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="ribbon/main.js?v=202612090012"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import {
   stageById, stageMode, stageParts, partUnits, targetFor, lengthFor,
   fitOf, measureFeedback, starsFor, emptyProgress, stageStars, totalStars,
   isStageOpen, recordResult, mergeProgress,
+  RUSH_KINDS, isRushOpen, rushKindFor, genRushQuestion, checkRushAnswer,
 } from '../ribbon-logic.js';
 
 const ids = ['s1', 's2', 's3', 's4', 's5', 's6'];
@@ -203,6 +204,56 @@ test('candidate ids are unique in each part and lengths are positive integers', 
         assert.ok(Number.isInteger(len) && len > 0, `${s.id}/${c.id}/${uid} length ${len}`);
       }
       if (!c.lengths) assert.ok(Number.isInteger(c.length) && c.length > 0, `${s.id}/${c.id} length`);
+    }
+  }
+});
+
+test('isRushOpen unlocks only after Stage 6 is cleared (unless testMode)', () => {
+  const p0 = emptyProgress();
+  assert.ok(!isRushOpen(p0, false, false));
+  assert.ok(!isRushOpen(p0, true, false));
+  const p5 = recordResult(recordResult(p0, 's1', 3), 's5', 3);
+  assert.ok(!isRushOpen(p5, true, false), 'clearing stages 1-5 is not enough');
+  const p6 = recordResult(p5, 's6', 1);
+  assert.ok(isRushOpen(p6, true, false), 'Stage 6 >= 1 star unlocks Rush');
+  assert.ok(!isRushOpen(p6, false, false), 'teacher unlock off still locks Rush');
+  assert.ok(isRushOpen(p0, false, true), 'testMode opens Rush');
+});
+
+test('rushKindFor evenly distributes all 6 types in every 6-question block with zero back-to-back repeats', () => {
+  for (const seed of [1, 7, 42, 999]) {
+    let prev = null;
+    for (let block = 0; block < 4; block++) {
+      const seen = [];
+      for (let pos = 0; pos < RUSH_KINDS.length; pos++) {
+        const k = rushKindFor(seed, block * RUSH_KINDS.length + pos);
+        assert.notEqual(k, prev, `seed ${seed} no immediate repeat at ${block}:${pos}`);
+        prev = k;
+        seen.push(k);
+      }
+      assert.deepEqual(seen.slice().sort(), RUSH_KINDS.slice().sort(), `block ${block} has each type once`);
+    }
+  }
+});
+
+test('genRushQuestion produces valid questions and checkRushAnswer validates accurately', () => {
+  for (let i = 0; i < 30; i++) {
+    const q = genRushQuestion(77, i);
+    assert.ok(RUSH_KINDS.includes(q.kind));
+    assert.ok(q.prompt && q.prompt.zh && q.prompt.en);
+    assert.ok(checkRushAnswer(q, q.answer), `${q.kind} accepts its own answer`);
+    if (q.kind === 'heights' && q.pickCount === 2) {
+      assert.ok(checkRushAnswer(q, q.answer.slice().reverse()), 'same-height pair accepts either order');
+      assert.ok(!checkRushAnswer(q, [q.answer[0]]), 'rejects single pick');
+    }
+    if (q.kind === 'order') {
+      assert.equal(q.answer.length, 3);
+      assert.ok(!checkRushAnswer(q, q.answer.slice().reverse()), 'order is strict');
+    }
+    if (q.options) {
+      assert.ok(q.options.some((o) => o.id === q.answer), `${q.kind} answer exists in options`);
+      const wrong = q.options.find((o) => o.id !== q.answer);
+      assert.ok(!checkRushAnswer(q, wrong.id), `${q.kind} rejects wrong option`);
     }
   }
 });

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="panWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F3F5"/>
+    </linearGradient>
+    <linearGradient id="panDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#495057"/>
+      <stop offset="100%" stop-color="#2B3036"/>
+    </linearGradient>
+  </defs>
+  <!-- Round Black Ears -->
+  <circle cx="48" cy="44" r="16" fill="url(#panDark)" stroke="#4A3123" stroke-width="4.2"/>
+  <circle cx="112" cy="44" r="16" fill="url(#panDark)" stroke="#4A3123" stroke-width="4.2"/>
+  <!-- Cute Bamboo Leaf tucked behind right ear -->
+  <path d="M116 34 Q138 14 146 32 Q132 44 116 34 Z" fill="#51CF66" stroke="#4A3123" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M118 33 L138 28" stroke="#2B8A3E" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Plump Body -->
+  <ellipse cx="80" cy="120" rx="36" ry="30" fill="url(#panWhite)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- Black Shoulder Sash -->
+  <path d="M46 112 Q80 123 114 112 Q112 100 80 100 Q48 100 46 112 Z" fill="url(#panDark)"/>
+  <!-- Cute Black Arms & Feet -->
+  <ellipse cx="48" cy="118" rx="11" ry="15" transform="rotate(-22 48 118)" fill="url(#panDark)" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="112" cy="118" rx="11" ry="15" transform="rotate(22 112 118)" fill="url(#panDark)" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="59" cy="144" rx="15" ry="10" fill="url(#panDark)" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="101" cy="144" rx="15" ry="10" fill="url(#panDark)" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="59" cy="145" rx="6.5" ry="4.5" fill="#FFB8C9"/>
+  <ellipse cx="101" cy="145" rx="6.5" ry="4.5" fill="#FFB8C9"/>
+  <!-- Head -->
+  <ellipse cx="80" cy="73" rx="42" ry="35" fill="url(#panWhite)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- Cute Panda Eye Patches -->
+  <ellipse cx="61" cy="72" rx="13" ry="11" transform="rotate(-16 61 72)" fill="url(#panDark)"/>
+  <ellipse cx="99" cy="72" rx="13" ry="11" transform="rotate(16 99 72)" fill="url(#panDark)"/>
+  <!-- Sparkling Eyes -->
+  <circle cx="62" cy="71" r="5" fill="#FFFFFF"/>
+  <circle cx="63" cy="71.5" r="3" fill="#4A3123"/>
+  <circle cx="61.5" cy="69.5" r="1.4" fill="#FFFFFF"/>
+  <circle cx="98" cy="71" r="5" fill="#FFFFFF"/>
+  <circle cx="97" cy="71.5" r="3" fill="#4A3123"/>
+  <circle cx="95.5" cy="69.5" r="1.4" fill="#FFFFFF"/>
+  <!-- Rosy Cheeks -->
+  <ellipse cx="48" cy="83" rx="8" ry="4.8" fill="#FF9EB5" opacity="0.72"/>
+  <ellipse cx="112" cy="83" rx="8" ry="4.8" fill="#FF9EB5" opacity="0.72"/>
+  <!-- Nose & Smile -->
+  <ellipse cx="80" cy="80" rx="6.5" ry="4.5" fill="#4A3123"/>
+  <path d="M72 87 Q76 92 80 87 Q84 92 88 87" fill="none" stroke="#4A3123" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

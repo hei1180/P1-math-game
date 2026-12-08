@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 62">
+  <rect x="4" y="8" width="332" height="46" rx="16" fill="#FFFFFF" stroke="#4A3123" stroke-width="4.5"/>
+  <rect x="8" y="11" width="324" height="10" rx="4" fill="#FF6B9D"/>
+  <rect x="8" y="21" width="324" height="10" fill="#FFD43B"/>
+  <rect x="8" y="31" width="324" height="10" fill="#51CF66"/>
+  <rect x="8" y="41" width="324" height="10" rx="4" fill="#4DABF7"/>
+  <!-- Sparkle stars along the bridge -->
+  <g fill="#FFF9DB" stroke="#4A3123" stroke-width="2">
+    <circle cx="56" cy="31" r="6"/><circle cx="170" cy="31" r="7"/><circle cx="284" cy="31" r="6"/>
+  </g>
+</svg>

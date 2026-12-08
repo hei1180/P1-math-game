@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 68">
+  <defs>
+    <linearGradient id="logB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B07D52"/>
+      <stop offset="50%" stop-color="#8C5A32"/>
+      <stop offset="100%" stop-color="#693E1E"/>
+    </linearGradient>
+  </defs>
+  <!-- Cute sprout on top -->
+  <path d="M220 14 Q212 2 198 6 Q204 18 220 14 Z" fill="#69DB7C" stroke="#4A3123" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M220 14 Q230 2 244 8 Q236 18 220 14 Z" fill="#51CF66" stroke="#4A3123" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main log body -->
+  <rect x="6" y="14" width="428" height="48" rx="22" fill="url(#logB)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- Cut wood end ring on right -->
+  <ellipse cx="416" cy="38" rx="14" ry="22" fill="#F3D5B5" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="416" cy="38" rx="7" ry="12" fill="none" stroke="#C68B59" stroke-width="2.5"/>
+  <!-- Bark grain lines -->
+  <path d="M36 28 H150 M180 26 H340 M60 46 H210 M250 48 H375" stroke="#522E14" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M30 22 H380" stroke="#D4A373" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+</svg>

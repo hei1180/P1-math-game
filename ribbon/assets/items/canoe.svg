@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 70">
+  <defs>
+    <linearGradient id="canR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF8787"/>
+      <stop offset="55%" stop-color="#FA5252"/>
+      <stop offset="100%" stop-color="#C92A2A"/>
+    </linearGradient>
+  </defs>
+  <!-- Hull -->
+  <path d="M8 22 Q24 64 76 64 H404 Q456 64 472 22 Q410 14 240 14 Q70 14 8 22 Z"
+    fill="url(#canR)" stroke="#4A3123" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cream rim & stripe -->
+  <path d="M22 36 H458" stroke="#FFF3BF" stroke-width="7" stroke-linecap="round"/>
+  <!-- Wooden benches -->
+  <rect x="130" y="16" width="34" height="12" rx="4" fill="#DDA15E" stroke="#4A3123" stroke-width="3"/>
+  <rect x="316" y="16" width="34" height="12" rx="4" fill="#DDA15E" stroke="#4A3123" stroke-width="3"/>
+</svg>

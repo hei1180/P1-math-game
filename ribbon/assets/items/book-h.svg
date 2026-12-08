@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 84">
+  <defs>
+    <linearGradient id="bkCover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#63E6BE"/>
+      <stop offset="100%" stop-color="#20C997"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottom Hardcover -->
+  <rect x="4" y="48" width="352" height="28" rx="10" fill="#12B886" stroke="#4A3123" stroke-width="5"/>
+  <!-- Cream Pages Block -->
+  <rect x="16" y="28" width="328" height="32" rx="4" fill="#FFF9EB" stroke="#4A3123" stroke-width="4.5"/>
+  <line x1="22" y1="38" x2="338" y2="38" stroke="#E9DEC8" stroke-width="2.5"/>
+  <line x1="22" y1="47" x2="338" y2="47" stroke="#E9DEC8" stroke-width="2.5"/>
+  <!-- Top Hardcover -->
+  <rect x="4" y="8" width="352" height="28" rx="10" fill="url(#bkCover)" stroke="#4A3123" stroke-width="5"/>
+  <path d="M18 16 H342" stroke="#C3FAE8" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <!-- Cute Coral Bookmark Ribbon -->
+  <path d="M274 36 V78 L286 68 L298 78 V36 Z" fill="#FF6B9D" stroke="#4A3123" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Golden Spine Star -->
+  <polygon points="180,12 183,19 191,20 185,25 187,32 180,28 173,32 175,25 169,20 177,19" fill="#FFD43B" stroke="#4A3123" stroke-width="2"/>
+</svg>

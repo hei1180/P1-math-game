@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 76">
+  <defs>
+    <linearGradient id="abW" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2C088"/>
+      <stop offset="100%" stop-color="#B87638"/>
+    </linearGradient>
+  </defs>
+  <!-- Cute low rope handrail -->
+  <path d="M22 18 Q190 36 358 18" fill="none" stroke="#DDA15E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 18 Q190 36 358 18" fill="none" stroke="#4A3123" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Posts -->
+  <g fill="#C68642" stroke="#4A3123" stroke-width="3.5">
+    <rect x="14" y="8" width="16" height="40" rx="6"/>
+    <rect x="182" y="16" width="16" height="32" rx="6"/>
+    <rect x="350" y="8" width="16" height="40" rx="6"/>
+  </g>
+  <!-- Deck planks -->
+  <rect x="4" y="38" width="372" height="32" rx="10" fill="url(#abW)" stroke="#4A3123" stroke-width="4.5"/>
+  <g stroke="#4A3123" stroke-width="3" opacity="0.65">
+    <line x1="68" y1="40" x2="68" y2="68"/>
+    <line x1="130" y1="40" x2="130" y2="68"/>
+    <line x1="190" y1="40" x2="190" y2="68"/>
+    <line x1="250" y1="40" x2="250" y2="68"/>
+    <line x1="312" y1="40" x2="312" y2="68"/>
+  </g>
+</svg>

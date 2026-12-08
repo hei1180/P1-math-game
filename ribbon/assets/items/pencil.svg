@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72">
+  <defs>
+    <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#FCC419"/>
+      <stop offset="100%" stop-color="#E67700"/>
+    </linearGradient>
+  </defs>
+  <!-- Pink Eraser -->
+  <rect x="4" y="10" width="38" height="52" rx="14" fill="#FF8FAB" stroke="#4A3123" stroke-width="5"/>
+  <!-- Silver Ferrule -->
+  <rect x="34" y="10" width="24" height="52" fill="#CED4DA" stroke="#4A3123" stroke-width="5"/>
+  <line x1="42" y1="12" x2="42" y2="60" stroke="#868E96" stroke-width="3"/>
+  <line x1="50" y1="12" x2="50" y2="60" stroke="#868E96" stroke-width="3"/>
+  <!-- Yellow Hexagonal Body -->
+  <rect x="58" y="10" width="204" height="52" fill="url(#penBody)" stroke="#4A3123" stroke-width="5"/>
+  <line x1="62" y1="26" x2="258" y2="26" stroke="#FFF3BF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="62" y1="47" x2="258" y2="47" stroke="#D97706" stroke-width="3" opacity="0.5"/>
+  <!-- Sharpened Wood Cone & Lead Tip -->
+  <polygon points="262,10 315,36 262,62" fill="#F3D5B5" stroke="#4A3123" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="295,26 315,36 295,46" fill="#495057" stroke="#4A3123" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96">
-  <rect x="3" y="3" width="394" height="90" rx="14" fill="#f4c542" stroke="#c98a1a" stroke-width="5"/>
-  <rect x="14" y="12" width="372" height="26" rx="8" fill="#ffe28a" opacity=".7"/>
-  <g stroke="#8a5a10" stroke-width="4" stroke-linecap="round">
-    <path d="M34 62v18M62 54v26M90 62v18M118 54v26M146 62v18M174 54v26M202 62v18M230 54v26M258 62v18M286 54v26M314 62v18M342 54v26M370 62v18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76">
+  <defs>
+    <linearGradient id="rulWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE69C"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#D99B26"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6" width="352" height="64" rx="12" fill="url(#rulWood)" stroke="#4A3123" stroke-width="5"/>
+  <rect x="12" y="12" width="336" height="14" rx="6" fill="#FFF9DB" opacity="0.65"/>
+  <g stroke="#4A3123" stroke-width="3.8" stroke-linecap="round">
+    <path d="M26 8v22M48 8v13M70 8v22M92 8v13M114 8v22M136 8v13M158 8v22M180 8v13M202 8v22M224 8v13M246 8v22M268 8v13M290 8v22M312 8v13M334 8v22"/>
   </g>
-  <g fill="#8a5a10" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
-    <text x="34" y="45">0</text><text x="90" y="45">1</text><text x="146" y="45">2</text><text x="202" y="45">3</text><text x="258" y="45">4</text><text x="314" y="45">5</text><text x="370" y="45">6</text>
-  </g>
-  <circle cx="374" cy="70" r="7" fill="#c98a1a"/>
+  <circle cx="336" cy="52" r="7" fill="#FFF8E1" stroke="#4A3123" stroke-width="3.5"/>
 </svg>

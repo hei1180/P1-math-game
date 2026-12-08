@@ -58,7 +58,9 @@ test('Ribbon Rescue labels', () => {
   assert.equal(GAME_LABEL.ribbon, '🎀 Ribbon Rescue');
   assert.equal(gameOf('ribbonS1'), 'ribbon');
   assert.equal(gameOf('ribbonS6'), 'ribbon');
+  assert.equal(gameOf('ribbonRush'), 'ribbon');
   assert.equal(gameOf('ribbonS9'), 'unknown');
   assert.equal(modeLabel('ribbonS1'), 'Ribbon Rescue S1 第一道小溪');
   assert.equal(modeLabel('ribbonS6'), 'Ribbon Rescue S6 山頂大橋');
+  assert.equal(modeLabel('ribbonRush'), 'Ribbon Rescue Rush 森林快手');
 });

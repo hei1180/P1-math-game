@@ -277,6 +277,7 @@ test('buildOverviewRows picks best Ribbon Rescue stars per stage', () => {
       { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS1', kind: 'level', stars: 1, mistakes: 4, durationSec: 60, ts: ts('2026-12-01T09:00:00Z') },
       { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS1', kind: 'level', stars: 3, mistakes: 0, durationSec: 60, ts: ts('2026-12-02T09:00:00Z') },
       { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonS6', kind: 'level', stars: 2, mistakes: 2, durationSec: 60, ts: ts('2026-12-03T09:00:00Z') },
+      { uid: 'u1', name: 'Amy', game: 'ribbon', mode: 'ribbonRush', kind: 'timed', score: 650, durationSec: 60, ts: ts('2026-12-03T10:00:00Z') },
       { uid: 'u1', name: 'Amy', game: 'picnic', mode: 'picnicAdd1', kind: 'level', stars: 3, durationSec: 60, ts: ts('2026-12-04T09:00:00Z') },
     ],
     scores: [],
@@ -288,8 +289,9 @@ test('buildOverviewRows picks best Ribbon Rescue stars per stage', () => {
   assert.equal(amy.ribbonStars.S1, 3);
   assert.equal(amy.ribbonStars.S6, 2);
   assert.equal(amy.ribbonStars.S3, null);
+  assert.equal(amy.ribbonRush, 650);
   assert.equal(Object.keys(amy.ribbonStars).length, 6);
-  assert.equal(amy.byGame.ribbon.attempts, 3);
+  assert.equal(amy.byGame.ribbon.attempts, 4);
   assert.equal(amy.byGame.ribbon.active, true);
   assert.equal(amy.picnicStars.Add1, 3);
 });

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="rabFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7EFE6"/>
+    </linearGradient>
+    <linearGradient id="rabEar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB8C9"/>
+      <stop offset="100%" stop-color="#FF8FAB"/>
+    </linearGradient>
+    <linearGradient id="rabBow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF7AA2"/>
+      <stop offset="100%" stop-color="#E64980"/>
+    </linearGradient>
+  </defs>
+  <!-- Fluffy tail -->
+  <circle cx="115" cy="126" r="15" fill="#FFFDF9" stroke="#4A3123" stroke-width="4"/>
+  <!-- Left & Right long ears -->
+  <g stroke="#4A3123" stroke-width="4.5" stroke-linejoin="round">
+    <ellipse cx="58" cy="40" rx="14" ry="33" transform="rotate(-10 58 40)" fill="url(#rabFur)"/>
+    <ellipse cx="58" cy="42" rx="7.5" ry="22" transform="rotate(-10 58 42)" fill="url(#rabEar)" stroke="none"/>
+    <ellipse cx="100" cy="40" rx="14" ry="33" transform="rotate(10 100 40)" fill="url(#rabFur)"/>
+    <ellipse cx="100" cy="42" rx="7.5" ry="22" transform="rotate(10 100 42)" fill="url(#rabEar)" stroke="none"/>
+  </g>
+  <!-- Plump Body -->
+  <ellipse cx="80" cy="120" rx="34" ry="29" fill="url(#rabFur)" stroke="#4A3123" stroke-width="4.5"/>
+  <ellipse cx="80" cy="123" rx="20" ry="18" fill="#FFF8F0"/>
+  <!-- Little Feet -->
+  <ellipse cx="62" cy="145" rx="14" ry="9" fill="#FFFDF9" stroke="#4A3123" stroke-width="4.2"/>
+  <ellipse cx="98" cy="145" rx="14" ry="9" fill="#FFFDF9" stroke="#4A3123" stroke-width="4.2"/>
+  <ellipse cx="62" cy="146" rx="6" ry="4" fill="#FFB8C9"/>
+  <ellipse cx="98" cy="146" rx="6" ry="4" fill="#FFB8C9"/>
+  <!-- Raised happy paws -->
+  <ellipse cx="50" cy="116" rx="10" ry="13" transform="rotate(-24 50 116)" fill="url(#rabFur)" stroke="#4A3123" stroke-width="4"/>
+  <ellipse cx="110" cy="116" rx="10" ry="13" transform="rotate(24 110 116)" fill="url(#rabFur)" stroke="#4A3123" stroke-width="4"/>
+  <!-- Head -->
+  <ellipse cx="80" cy="78" rx="39" ry="34" fill="url(#rabFur)" stroke="#4A3123" stroke-width="4.5"/>
+  <!-- Rosy Cheeks -->
+  <ellipse cx="52" cy="86" rx="9" ry="5.5" fill="#FF9EB5" opacity="0.72"/>
+  <ellipse cx="108" cy="86" rx="9" ry="5.5" fill="#FF9EB5" opacity="0.72"/>
+  <!-- Sparkling Eyes -->
+  <circle cx="64" cy="76" r="6.5" fill="#4A3123"/>
+  <circle cx="62" cy="73.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="66" cy="78" r="1.2" fill="#FFFFFF"/>
+  <circle cx="96" cy="76" r="6.5" fill="#4A3123"/>
+  <circle cx="94" cy="73.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="98" cy="78" r="1.2" fill="#FFFFFF"/>
+  <!-- Cute Nose & Smile -->
+  <ellipse cx="80" cy="83" rx="5.5" ry="4" fill="#FF7AA2"/>
+  <path d="M73 89 Q76.5 94 80 89 Q83.5 94 87 89" fill="none" stroke="#4A3123" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signature Coral Ribbon Bow on right ear base -->
+  <g transform="translate(97 49) rotate(14)" stroke="#4A3123" stroke-width="3.4" stroke-linejoin="round">
+    <path d="M0 0 L-16 -9 Q-20 0 -14 9 Z" fill="url(#rabBow)"/>
+    <path d="M0 0 L16 -9 Q20 0 14 9 Z" fill="url(#rabBow)"/>
+    <path d="M-3 3 L-9 17 L-1 13 Z" fill="#E64980"/>
+    <path d="M3 3 L9 17 L1 13 Z" fill="#E64980"/>
+    <circle cx="0" cy="0" r="5" fill="#FF9EB5"/>
+  </g>
+</svg>

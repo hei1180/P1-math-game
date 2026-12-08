@@ -16,7 +16,7 @@ const DUNGEON = {
   dungeonF4R1: 'F4R1 熱身', dungeonF4R2: 'F4R2 玩具架解難', dungeonF4R3: 'F4R3 迷路走廊', dungeonF4R4: 'F4R4 巴士站', dungeonF4R5: 'F4R5 龍的寶庫',
   dungeonRush: 'Rush 寶藏快手',
 };
-const RIBBON = { ribbonS1: 'S1 第一道小溪', ribbonS2: 'S2 苔蘚崖邊', ribbonS3: 'S3 彎彎峽谷', ribbonS4: 'S4 瀑布崖', ribbonS5: 'S5 哪個單位最合適？', ribbonS6: 'S6 山頂大橋' };
+const RIBBON = { ribbonS1: 'S1 第一道小溪', ribbonS2: 'S2 苔蘚崖邊', ribbonS3: 'S3 彎彎峽谷', ribbonS4: 'S4 瀑布崖', ribbonS5: 'S5 哪個單位最合適？', ribbonS6: 'S6 山頂大橋', ribbonRush: 'Rush 森林快手' };
 
 const PICNIC_CH = { Add: '加法', Sub: '減法', Zero: '0 的認識' };
 const PICNIC_LV = {
@@ -32,7 +32,7 @@ export function gameOf(mode) {
   if (SHAPES[mode]) return 'shapes';
   if (/^picnic(Add|Sub|Zero)[1-5]$/.test(mode)) return 'picnic';
   if (DUNGEON[mode]) return 'dungeon';
-  if (/^ribbonS[1-6]$/.test(mode)) return 'ribbon';
+  if (/^ribbonS[1-6]$/.test(mode) || mode === 'ribbonRush') return 'ribbon';
   if (/^bonds[1-4]$/.test(mode) || /^w[1-4]-(\d|boss)$/.test(mode)) return 'bonds';
   return 'unknown';
 }

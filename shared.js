@@ -43,7 +43,7 @@ export const PICNIC_KEYS = ['add', 'sub', 'zero'];
 const defaultPicnicUnlock = () => Object.fromEntries(PICNIC_KEYS.map(k => [k, false]));
 export const DUNGEON_KEYS = ['f1', 'f2', 'f3', 'f4'];
 const defaultDungeonUnlock = () => Object.fromEntries(DUNGEON_KEYS.map(k => [k, false]));
-export const DEFAULT_SETTINGS = { timeLimit: 30, unlockMedium: false, unlockHard: false, numTimeLimit: 30, numUnlock: defaultNumUnlock(), bondsUnlock: defaultBondsUnlock(), bondsTimeLimit: 60, shapesUnlock: defaultShapesUnlock(), shapesTimeLimit: 60, shapesGallery: true, picnicUnlock: defaultPicnicUnlock(), ribbonUnlock: false, lessMotion: false, trophy: { ...DEFAULT_TROPHY }, sheetUrl: '' };
+export const DEFAULT_SETTINGS = { timeLimit: 30, unlockMedium: false, unlockHard: false, numTimeLimit: 30, numUnlock: defaultNumUnlock(), bondsUnlock: defaultBondsUnlock(), bondsTimeLimit: 60, shapesUnlock: defaultShapesUnlock(), shapesTimeLimit: 60, shapesGallery: true, picnicUnlock: defaultPicnicUnlock(), ribbonUnlock: false, ribbonTimeLimit: 60, lessMotion: false, trophy: { ...DEFAULT_TROPHY }, sheetUrl: '' };
 Object.assign(DEFAULT_SETTINGS, { dungeonUnlock: defaultDungeonUnlock(), dungeonTimeLimit: 60, dungeonGallery: true });
 
 export const player = { name: 'Guest', uid: null, email: '', highScores: {} };
@@ -244,10 +244,10 @@ export async function loadMyHighScores() {
   } catch (e) { console.warn('scores offline', e); }
 }
 
-/** Timer length (s) behind a timed mode key: Market, Number Shop, Rod Town, Robot Workshop or Treasure Dungeon Rush. */
+/** Timer length (s) behind a timed mode key: Market, Number Shop, Rod Town, Robot Workshop, Treasure Dungeon or Ribbon Rescue Rush. */
 function timeLimitOf(modeKey) {
   const g = gameOf(modeKey);
-  return g === 'numbers' ? settings.numTimeLimit : g === 'bonds' ? settings.bondsTimeLimit : g === 'shapes' ? settings.shapesTimeLimit : g === 'dungeon' ? settings.dungeonTimeLimit : settings.timeLimit;
+  return g === 'numbers' ? settings.numTimeLimit : g === 'bonds' ? settings.bondsTimeLimit : g === 'shapes' ? settings.shapesTimeLimit : g === 'dungeon' ? settings.dungeonTimeLimit : g === 'ribbon' ? settings.ribbonTimeLimit : settings.timeLimit;
 }
 
 /**
@@ -478,7 +478,8 @@ const TEACHER_MODAL_HTML = `
       <div class="bg-rose-50 p-4 rounded-xl mb-4 border-2 border-rose-200">
         <div class="font-bold text-gray-700 mb-2">Ribbon Rescue 繩索救援</div>
         <label class="flex items-center gap-2 font-bold text-gray-700 cursor-pointer"><input type="checkbox" id="settingRibbonUnlock" class="w-6 h-6 accent-rose-500 rounded"> Open the game 開放遊戲</label>
-        <div class="text-xs text-gray-500 mt-2">Stages unlock one by one after the previous stage is cleared. 完成一關後自動開放下一關。</div>
+        <label class="flex items-center gap-2 font-bold text-gray-700 mt-3">Rush time (s)<input type="number" id="settingRibbonTime" min="10" max="300" class="border-2 border-gray-300 p-1 rounded-lg w-20 text-center font-bold outline-none"></label>
+        <div class="text-xs text-gray-500 mt-2">Stages unlock one by one after the previous stage is cleared; Rush opens after Stage 6.</div>
       </div>
       <div class="grid grid-cols-2 gap-3 mb-4">
         <label class="text-sm font-bold text-gray-700 text-center">Market time (s)<input type="number" id="settingTime" min="10" max="300" class="border-4 border-gray-300 p-2 rounded-xl w-full text-center text-xl font-bold outline-none"></label>
@@ -535,7 +536,7 @@ export function mountTeacherModal(onSaved) {
     PICNIC_KEYS.forEach(k => { $('settingPicnic' + k[0].toUpperCase() + k.slice(1)).checked = !!settings.picnicUnlock[k]; });
     $('settingShapesA').checked = !!settings.shapesUnlock.a; $('settingShapesB').checked = !!settings.shapesUnlock.b; $('settingShapesTime').value = settings.shapesTimeLimit; $('settingShapesGallery').checked = settings.shapesGallery !== false;
     DUNGEON_KEYS.forEach((k, i) => { $('settingDungeonF' + (i + 1)).checked = !!settings.dungeonUnlock[k]; }); $('settingDungeonTime').value = settings.dungeonTimeLimit; $('settingDungeonGallery').checked = settings.dungeonGallery !== false;
-    $('settingRibbonUnlock').checked = !!settings.ribbonUnlock;
+    $('settingRibbonUnlock').checked = !!settings.ribbonUnlock; $('settingRibbonTime').value = settings.ribbonTimeLimit;
     $('settingTime').value = settings.timeLimit; $('settingNumTime').value = settings.numTimeLimit;
     $('settingSheetUrl').value = settings.sheetUrl || '';
     $('settingBronze').value = settings.trophy.bronze; $('settingSilver').value = settings.trophy.silver; $('settingGold').value = settings.trophy.gold;
@@ -554,7 +555,7 @@ export function mountTeacherModal(onSaved) {
       shapesUnlock: { a: $('settingShapesA').checked, b: $('settingShapesB').checked }, shapesTimeLimit: parseInt($('settingShapesTime').value) || 60, shapesGallery: $('settingShapesGallery').checked,
       picnicUnlock: Object.fromEntries(PICNIC_KEYS.map(k => [k, $('settingPicnic' + k[0].toUpperCase() + k.slice(1)).checked])),
       dungeonUnlock: Object.fromEntries(DUNGEON_KEYS.map((k, i) => [k, $('settingDungeonF' + (i + 1)).checked])), dungeonTimeLimit: parseInt($('settingDungeonTime').value) || 60, dungeonGallery: $('settingDungeonGallery').checked,
-      ribbonUnlock: $('settingRibbonUnlock').checked,
+      ribbonUnlock: $('settingRibbonUnlock').checked, ribbonTimeLimit: parseInt($('settingRibbonTime').value) || 60,
       lessMotion: $('settingLessMotion').checked,
       trophy, sheetUrl
     };

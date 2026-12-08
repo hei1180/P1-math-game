@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 88">
+  <defs>
+    <linearGradient id="clipMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A5D8FF"/>
+      <stop offset="50%" stop-color="#4DABF7"/>
+      <stop offset="100%" stop-color="#1C7ED6"/>
+    </linearGradient>
+  </defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44 30v62c0 14 10 24 23 24s23-10 23-24V25c0-10-7-17-16-17s-16 7-16 17v57c0 7 5 12 11 12s10-5 10-12V31"
-      stroke="#6f8ea8" stroke-width="15"/>
-    <path d="M44 30v62c0 14 10 24 23 24s23-10 23-24V25c0-10-7-17-16-17s-16 7-16 17v57c0 7 5 12 11 12s10-5 10-12V31"
-      stroke="#bcd7e8" stroke-width="7"/>
+    <path d="M36 22 H118 C136 22 146 32 146 44 C146 56 136 66 118 66 H34 C19 66 10 57 10 44 C10 31 19 22 34 22 H106 C116 22 122 29 122 44 C122 52 115 55 106 55 H42"
+      stroke="#4A3123" stroke-width="17"/>
+    <path d="M36 22 H118 C136 22 146 32 146 44 C146 56 136 66 118 66 H34 C19 66 10 57 10 44 C10 31 19 22 34 22 H106 C116 22 122 29 122 44 C122 52 115 55 106 55 H42"
+      stroke="url(#clipMetal)" stroke-width="10"/>
+    <path d="M40 19 H116 M38 63 H114" stroke="#E7F5FF" stroke-width="2.8" opacity="0.85"/>
   </g>
 </svg>

@@ -3,14 +3,14 @@
 // Six jungle stages. Every stage: measure the gap/cliff with one unit, measure three candidate
 // objects with the same unit, pick the exact fit, and the whole rescued squad crosses together.
 // Pure rules live in ../ribbon-logic.js; this file is the storybook renderer + animation.
-import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202610112341';
+import { signIn, onUser, player, settings, session, enterTestMode, mountTeacherModal, logAttempt } from '../shared.js?v=202612081247';
 import {
   STAGES, STAGE_COUNT, SQUAD, stageById, stageMode, stageParts, partUnits,
   targetFor, lengthFor, fitOf, measureFeedback, starsFor, emptyProgress, stageStars, totalStars,
   isStageOpen, recordResult,
-} from '../ribbon-logic.js?v=202610112341';
-import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202610112341';
-import { audio } from './audio.js?v=202610112341';
+} from '../ribbon-logic.js?v=202612081247';
+import { loadProgress, saveProgress } from '../ribbon-progress.js?v=202612081247';
+import { audio } from './audio.js?v=202612081247';
 
 const $ = (id) => document.getElementById(id);
 const app = () => $('app');

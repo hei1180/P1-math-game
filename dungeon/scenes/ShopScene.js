@@ -3,14 +3,14 @@
 // holding the item (or a silhouette + how to get it for chest / boss pieces). A header control switches every
 // card between 我的英雄 (your own hero) and 示範英雄 (a plain example hero) for easy comparing. Tapping an item
 // tries it on for free; the button under the mirror is 買 (price) → buy and wear, owned → 穿上 / 除下.
-import { SHOP, COSMETICS, OUTFITS, WEAPONS, LOOKS, buy, equip } from '../../dungeon-logic.js?v=202610112341';
-import { UI, pill } from '../ui.js?v=202610112341';
-import { fx } from '../fx.js?v=202610112341';
-import { sfx } from '../sfx.js?v=202610112341';
-import { voice } from '../voice.js?v=202610112341';
-import { textStyle } from '../theme.js?v=202610112341';
-import { makeHero, artFrame, heroPreview } from '../art.js?v=202610112341';
-import { drawMirror } from './MakeHeroScene.js?v=202610112341';
+import { SHOP, COSMETICS, OUTFITS, WEAPONS, LOOKS, buy, equip } from '../../dungeon-logic.js?v=202612081247';
+import { UI, pill } from '../ui.js?v=202612081247';
+import { fx } from '../fx.js?v=202612081247';
+import { sfx } from '../sfx.js?v=202612081247';
+import { voice } from '../voice.js?v=202612081247';
+import { textStyle } from '../theme.js?v=202612081247';
+import { makeHero, artFrame, heroPreview } from '../art.js?v=202612081247';
+import { drawMirror } from './MakeHeroScene.js?v=202612081247';
 
 const reduced = () => fx.lessMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

@@ -1,13 +1,13 @@
 // 展覽廳 Gallery: every classmate's hero on a podium, with the name they show on the leaderboard.
 // Own entry first, marked 「我」; the teacher also gets 🙈 Hide / 👁 Show. Swipe (or ◀ ▶) to look along the row.
 // No likes, no counts, no free text: the only text from other players is the name they already show on the board.
-import { validateGalleryEntry, heroName } from '../../dungeon-logic.js?v=202610112341';
-import { UI, pill } from '../ui.js?v=202610112341';
-import { fx } from '../fx.js?v=202610112341';
-import { sfx } from '../sfx.js?v=202610112341';
-import { voice } from '../voice.js?v=202610112341';
-import { textStyle } from '../theme.js?v=202610112341';
-import { makeHero } from '../art.js?v=202610112341';
+import { validateGalleryEntry, heroName } from '../../dungeon-logic.js?v=202612081247';
+import { UI, pill } from '../ui.js?v=202612081247';
+import { fx } from '../fx.js?v=202612081247';
+import { sfx } from '../sfx.js?v=202612081247';
+import { voice } from '../voice.js?v=202612081247';
+import { textStyle } from '../theme.js?v=202612081247';
+import { makeHero } from '../art.js?v=202612081247';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 

@@ -365,10 +365,13 @@ button { font: inherit; color: inherit; }
 .rr-bridge-icon { font-size: 13px; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
 .rr-bridge.vertical .rr-bridge-icon { font-size: 18px; }
 .rr-bridge.vertical {
-  top: auto; bottom: 18%; left: 50%; width: 18px; height: 0; transform: translateX(-50%);
-  background: repeating-linear-gradient(#d9a066 0 12px, #8b5a2b 12px 18px);
+  top: auto; bottom: 18%; left: 50%; width: 26px; height: 0; transform: translateX(-50%);
+  border-radius: 4px;
+  background: url('assets/nature/ladder-crop.png') center top / 100% 70px repeat-y;
+  box-shadow: 0 3px 0 rgba(0,0,0,.2);
   transition: height .55s cubic-bezier(.2,1.3,.4,1);
 }
+.rr-bridge.vertical .rr-bridge-icon { display: none; }
 
 /* height scene */
 .rr-scene.height .rr-ground {

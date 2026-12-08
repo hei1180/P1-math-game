@@ -1,4 +1,4 @@
-import { Scene } from '../engine/scenes.js?v=202610112341';
+import { Scene } from '../engine/scenes.js?v=202612081247';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 

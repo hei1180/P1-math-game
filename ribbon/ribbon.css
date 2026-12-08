@@ -307,8 +307,8 @@ button { font: inherit; color: inherit; }
 }
 .rr-unit-img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .rr-unit-img.rr-u-clip, .rr-unit-img.rr-u-tinyClip { transform: rotate(90deg); }
-.rr-unit.s-clip .rr-unit-img, .rr-unit.s-tinyClip .rr-unit-img,
-.rr-track-unit:has(.rr-u-clip) .rr-unit-img, .rr-track-unit:has(.rr-u-tinyClip) .rr-unit-img { transform: rotate(90deg) scale(1.24); }
+.rr-unit.s-clip .rr-unit-img, .rr-unit.s-tinyClip .rr-unit-img { transform: rotate(90deg) scale(1.05); }
+.rr-track-unit:has(.rr-u-clip) .rr-unit-img, .rr-track-unit:has(.rr-u-tinyClip) .rr-unit-img { transform: rotate(90deg); }
 .rr-track-unit:has(.rr-u-clip), .rr-track-unit:has(.rr-u-tinyClip) { background: none; box-shadow: none; padding: 0; border-radius: 0; }
 .rr-choice-mini.rr-u-clip, .rr-choice-mini.rr-u-tinyClip { width: 18px; height: 12px; }
 .rr-unit.s-clip, .rr-unit.s-tinyClip { background: none; box-shadow: none; padding: 0; border-radius: 0; }

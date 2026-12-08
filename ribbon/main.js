@@ -68,7 +68,7 @@ const axisEn = (a) => a === 'width' ? 'width' : 'height';
 const unitName = (u) => state.lang === 'zh' ? u.zh : u.en;
 const imgEl = (src, cls = '', alt = '') => h('img', { src, class: cls, alt, draggable: 'false' });
 const animalEl = (a, cls = '') => h('span', { class: `rr-animal ${cls}`.trim() }, imgEl(a.img, 'rr-animal-img', a.en));
-const unitEl = (u, cls = '') => imgEl(u.img, `rr-unit-img ${cls}`.trim(), unitName(u));
+const unitEl = (u, cls = '') => imgEl(u.img, `rr-unit-img rr-u-${u.id} ${cls}`.trim(), unitName(u));
 const testMode = () => !!session.testMode;
 const unlock = () => !!settings.ribbonUnlock;
 const stageOpen = (st) => isStageOpen(state.progress, st.id, unlock(), testMode());
@@ -636,6 +636,8 @@ async function traverse() {
   const scene = app().querySelector('.rr-scene');
   if (!stage || !part || !scene) { state.busy = false; return; }
   const axis = part.axis;
+  fitScene();
+  await new Promise((resolve) => requestAnimationFrame(resolve));
   const bridge = scene.querySelector('.rr-bridge');
   if (bridge) {
     bridge.replaceChildren(state.selectedCandidate
@@ -663,13 +665,47 @@ async function traverse() {
     a.classList.add(axis === 'width' ? 'walk' : 'climb');
     audio.climb();
     if (!less && gRect && a.animate) {
-      const dx = gRect.left + gRect.width / 2 - (r.left + r.width / 2);
-      const dy = gRect.top + gRect.height * (axis === 'width' ? 0.42 : 0.62) - (r.top + r.height / 2);
-      const anim = a.animate([
-        { transform: 'translate(0,0)' },
-        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 16}px)` },
-        { transform: `translate(${dx}px, ${dy}px)` },
-      ], { duration: axis === 'width' ? 620 : 780, delay: i * 150, easing: 'ease-in-out', fill: 'forwards' });
+      const goalY = gRect.top + gRect.height * (axis === 'width' ? 0.42 : 0.62);
+      let frames;
+      let duration;
+      if (axis === 'height') {
+        // Walk to the foot of the ladder first, then climb it.
+        const bRect = bridge?.getBoundingClientRect();
+        const dx = (bRect ? bRect.left + bRect.width / 2 : r.left + r.width / 2) - (r.left + r.width / 2);
+        const dy = goalY - (r.top + r.height / 2);
+        const steps = Math.max(8, Math.min(18, Math.round((Math.abs(dx) + Math.abs(dy)) / 24)));
+        const base = 0.38;
+        frames = Array.from({ length: steps + 1 }, (_, n) => {
+          const p = n / steps;
+          const done = n === steps;
+          let x, y, lean;
+          if (p <= base) {
+            x = dx * (p / base);
+            y = done ? 0 : n % 2 ? -6 : 0;
+            lean = done ? 0 : n % 2 ? 4 : -4;
+          } else {
+            x = dx + (done ? 0 : n % 2 ? 5 : -5);
+            y = dy * ((p - base) / (1 - base));
+            lean = done ? 0 : n % 2 ? -3 : 3;
+          }
+          return { offset: p, transform: `translate(${x}px, ${y}px) rotate(${lean}deg)` };
+        });
+        duration = Math.max(950, Math.min(1400, (Math.abs(dx) + Math.abs(dy)) * 4));
+      } else {
+        const dx = gRect.left + gRect.width / 2 - (r.left + r.width / 2);
+        const dy = goalY - (r.top + r.height / 2);
+        const steps = Math.max(6, Math.min(16, Math.round(Math.hypot(dx, dy) / 24)));
+        frames = Array.from({ length: steps + 1 }, (_, n) => {
+          const p = n / steps;
+          const hop = n === steps ? 0 : n % 2 ? -7 : 0;
+          const lean = n === steps ? 0 : n % 2 ? 4 : -4;
+          return { offset: p, transform: `translate(${dx * p}px, ${dy * p + hop}px) rotate(${lean}deg)` };
+        });
+        duration = Math.max(720, Math.min(1100, Math.abs(dx) * 4.2));
+      }
+      const anim = a.animate(frames, {
+        duration, delay: i * 140, easing: 'linear', fill: 'forwards',
+      });
       await anim.finished.catch(() => {});
     } else {
       await sleep(180);
